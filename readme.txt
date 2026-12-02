@@ -87,7 +87,7 @@ Yes.
 
 == Changelog ==
 
-= 2.3.7 (2026-11-25) =
+= 2.3.7 (2026-12-02) =
 * Fixed: Security prevent stored XSS in Room Elementor widgets
 * Tweak: Update WP Hotel Booking and Rooms admin menu icons.
 
