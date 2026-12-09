@@ -2,7 +2,9 @@
 Contributors: thimpress, leehld, phamtungpth, thoakim
 Donate link: https://thimpress.com/
 Tags: hotel booking, reservation, booking system, room management, accommodation
-Tested up to: 7.1
+Tested up to: 7.2
+Requires at least: 6.4
+Requires PHP: 7.4
 Stable tag: 2.3.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -186,11 +188,11 @@ Yes. Both **WPML for WP Hotel Booking** (for multilingual websites) and **Statis
 * Fixed: bug input select-date-range display after submit cf7.
 * Fixed: show external link in widget loop item Elementor.
 
-= 2.2.5 (20205-11-17) =
+= 2.2.5 (2025-11-17) =
 * Fixed: responsive calendar in tablet and mobile.
 * Fixed: minor bugs.
 
-= 2.2.4 (20205-11-13) =
+= 2.2.4 (2025-11-13) =
 * Feature: external link.
 * Tweak: hotel_booking_get_room_available function.
 * Tweak: layout single room page, archive room page.
@@ -737,11 +739,6 @@ Yes. Both **WPML for WP Hotel Booking** (for multilingual websites) and **Statis
 * Update, Fix Query search (customer's feedback: http://thimpress.com/forums/topic/calendar-availabality-room/#post-42595)
 * Query search booking_pricing (Admin panel)
 * Woocommerce Payment (add-on)
-
-= 1.0 =
-* An amazing Hotel Booking plugin for WordPress was born
-
-== Upgrade Notice ==
 
 = 1.0 =
 * An amazing Hotel Booking plugin for WordPress was born
