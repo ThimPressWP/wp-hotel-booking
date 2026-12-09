@@ -7,73 +7,117 @@ Stable tag: 2.3.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-WordPress Hotel Booking Plugin - A complete hotel booking reservation plugin for WordPress.
+Free WordPress hotel booking plugin with room management, seasonal pricing, deposits, calendar manager, and free WooCommerce & Stripe add-ons.
 
 == Description ==
 
-WP Hotel Booking is a comprehensive solution for hotel owners, lodges, or any accommodation providers who need a professional booking system directly on their WordPress website. With an intuitive and user-friendly interface, this plugin helps you efficiently manage every aspect of bookings.
+**WP Hotel Booking** is a complete, free WordPress hotel booking plugin that helps hotels, resorts, villas, homestays, and B&Bs accept direct online reservations right on their website with zero commission fees.
 
-###How to get help from us###
+Built as a **standalone plugin compatible with any WordPress theme**, WP Hotel Booking includes room management, weekday and seasonal pricing plans, flexible deposits, tax settings, a visual **Calendar Manager**, and **free official add-ons** for **WooCommerce, Stripe, Authorize.Net, WPML, and Booking Statistics**.
 
-- [Demo](https://sailing.thimpress.com/)
-- [Documentation](https://docs.thimpress.com/wp-hotel-booking/)
-- [Get Support](https://help.thimpress.com/)
+* [Live Demo](https://sailing.thimpress.com/)
+* [Documentation](https://docs.thimpress.com/wp-hotel-booking/)
+* [Get Support](https://help.thimpress.com/)
 
-Discover the best WordPress themes designed specifically for hotel booking and reservations. Our themes are built to work seamlessly with the powerful WP Hotel Booking plugin, making it easy for hotel owners to manage bookings effortlessly. Developers are also welcome to create new WordPress hotel themes using this robust plugin.
+### How It Works in 3 Simple Steps
 
-Explore our premium hotel WordPress themes that use the WP Hotel Booking plugin:
+1. **Set up rooms & pricing:** Create room types with room quantities, guest capacities, photo galleries, amenities, and flexible weekday or seasonal pricing plans.
+2. **Accept direct bookings online:** Guests check real-time room availability, select extra services, apply discount coupons, and book directly on your site, with optional Guest Checkout (no account required).
+3. **Manage reservations in WordPress:** Track all bookings inside the visual **Calendar Manager**, update booking statuses, monitor deposits and balance due on arrival, and send automated email notifications.
 
-- [Sailing - Hotel WordPress Theme](https://themeforest.net/item/hotel-wordpress-theme-sailing/13321455)
-- [LuxStay - Hotel & BnB WordPress Theme](https://themeforest.net/item/travel-booking-hotel-wordpress-theme-hotel-wp/18828322)
+### Core Features Included Free
 
-**WP Hotel Booking is ideal for:**
+#### Room & Content Management
+* **Complete Room Profiles (10 Configuration Tabs):** Manage room quantities, max adults and max children per room, number of beds, room area, sortable photo galleries, room videos, room rules (Regulations), room facilities, and custom FAQs per room.
+* **Guest Reviews with Photos:** Collect star ratings and customer photo reviews (Advanced Reviews) directly on single room pages to build guest trust.
+* **External OTA Platform Links:** Optionally attach outbound booking links (such as Booking.com or Airbnb) to individual rooms when you want to direct guests to external OTA listings.
 
-- Independent hotel owners looking for a seamless online booking solution.
-- Resort and lodge managers who need an all-in-one reservation system.
-- Hostel and B&B operators want to streamline their booking process.
-- Large hotel chains require a scalable and professional booking management system.
-- Developers building hotel-related WordPress themes with robust booking features.
+#### Flexible Pricing, Deposits & Taxes
+* **Weekday & Seasonal Pricing Plans:** Set different nightly rates for each day of the week (Monday–Sunday) and create unlimited date-range/seasonal pricing plans with an interactive **Price Calendar** preview.
+* **Block Special Dates:** Block unavailable dates directly on a per-room calendar for maintenance, holidays, or private events to prevent overbooking.
+* **Flexible Deposits (Advance Payment):** Charge a global deposit percentage or override deposit rules per room with either a fixed amount or a percentage of the booking total.
+* **Tax Rates & Minimum Stay:** Configure tax percentages, choose whether frontend prices display tax-inclusive or tax-exclusive, and set minimum booking nights.
+* **Extra Options & Discount Coupons:** Upsell optional or required add-on services (airport shuttle, breakfast, spa, extra beds) priced per trip or per quantity, and create fixed or percentage discount coupons with min/max spend rules, usage limits, and expiration dates.
 
-###WP Hotel Booking Features###
+#### Search, Booking & Reservation Management
+* **Availability Search & Smart Room Filters:** The Rooms page includes an inline availability search bar (check-in/check-out dates, adults, children, rooms), a price range slider, star-rating filters, and sorting options.
+* **Direct Booking on Single Room Pages:** Built-in room booking form with a date-range calendar picker, optional extras selection, and instant itemized price breakdown before checkout.
+* **Visual Calendar Manager:** View all reservations in **Month** or **List** views with color-coded statuses (*Pending, Processing, Completed, Cancelled*) and click any booking to inspect details.
+* **Manual Booking & Order Editing:** Create reservations manually from the admin (`Add New Booking`), edit guest details, add rooms or coupons to existing orders, and track **Advance Payment** vs. **Balance Due (On Arrival)**.
+* **Reservation Hold & Auto-Cancel:** Choose which booking status holds room inventory and automatically cancel unpaid bookings after a configurable number of hours.
 
-- Complete Hotel Booking System
-- Room Management
-- Bookings Management
-- Customer Management
-- Coupon Management
-- Pricing Plans Management
-- Extra Packages Management
-- Block Special Date Management
-- Reports + Multilingual Ready
-- Multi Currencies
-- 4 Payment Gateways (Offline Payment, Authorize.net, Paypal, Stripe)
+#### Payments, Automated Emails & Easy Setup
+* **Built-In Payments + Guest Checkout:** Includes **Offline Payment** (bank transfer or pay on arrival with custom instructions) and **PayPal** (supporting modern **PayPal REST API & Webhooks**), plus Guest Checkout out of the box.
+* **Automated Emails with Live Preview:** Send automatic notifications to customers and admins for new, processing, completed, and cancelled bookings. Includes **Email Live Preview** and **Send Test Email** right inside the settings.
+* **163 Currencies & Multilingual Ready:** Supports 163 currencies with full formatting controls and is ready for translation into any language.
+* **Quick Setup with Shortcodes & Widgets:** Automatically creates essential pages (Rooms, Search, Cart, Checkout, Account, Thank You, Terms & Conditions) with ready-to-use shortcodes and 5 classic widgets (*HB Search Rooms, HB Rooms Carousel, HB Rooms Best Reviews, HB Rooms Latest Reviews, HB Widget Mini Cart*).
 
-WP Hotel Booking not only saves you time but also provides a smooth booking experience for your customers. This plugin is suitable for businesses of all sizes, from small hotels to large hotel chains.
+### Free Official Add-Ons Included on WordPress.org
 
-**Free add-ons for WP Hotel Booking are available in WordPress:**
+Unlike plugins that lock essential payment gateways and integrations behind expensive paid tiers, WP Hotel Booking offers official extensions **100% free** on WordPress.org:
 
-- <a href="https://wordpress.org/plugins/wp-hotel-booking-authorize-payment/" target="_blank">Authorize.Net Payment method for WP Hotel Booking</a> - Authorize.Net payment method for WP Hotel Booking Plugin.
-- <a href="https://wordpress.org/plugins/wp-hotel-booking-stripe-payment/" target="_blank">Stripe Payment method for WP Hotel Booking</a> - Stripe payment method for WP Hotel Booking Plugin.
-- <a href="https://wordpress.org/plugins/wp-hotel-booking-report/" target="_blank">Statistic for WP Hotel Booking</a> - Statistic booking for WP Hotel Booking Plugin.
-- <a href="https://wordpress.org/plugins/wp-hotel-booking-woocommerce/" target="_blank">Woocommerce payment method for WP Hotel Booking</a> - Support paying for booking of WP Hotel Booking plugin with the payment system provided by WooCommerce..
-- <a href="https://wordpress.org/plugins/wp-hotel-booking-wpml-support/" target="_blank">WPML for WP Hotel Booking</a> - Multilnguage CMS support for WP Hotel Booking Plugin.
+* **[WooCommerce Payment for WP Hotel Booking](https://wordpress.org/plugins/wp-hotel-booking-woocommerce/)** – Connect WooCommerce checkout to unlock hundreds of local and global payment gateways.
+* **[Stripe Payment for WP Hotel Booking](https://wordpress.org/plugins/wp-hotel-booking-stripe-payment/)** – Accept secure credit and debit card payments online with Stripe.
+* **[Authorize.Net Payment for WP Hotel Booking](https://wordpress.org/plugins/wp-hotel-booking-authorize-payment/)** – Process online card payments via Authorize.Net.
+* **[Statistic for WP Hotel Booking](https://wordpress.org/plugins/wp-hotel-booking-report/)** – Track booking performance and revenue with visual reports and charts.
+* **[WPML for WP Hotel Booking](https://wordpress.org/plugins/wp-hotel-booking-wpml-support/)** – Build a full multilingual hotel booking website with WPML.
+
+### Who Is WP Hotel Booking For?
+
+* **Independent Hotels & Boutique Properties:** Launch a professional direct booking engine without paying recurring SaaS or OTA commissions.
+* **Resorts, Villas, Homestays, B&Bs & Hostels:** Manage multiple room types, seasonal and weekday rates, extra packages, deposits, and coupons in one place.
+* **WooCommerce Store Owners:** Leverage your existing WooCommerce payment gateways for room bookings at zero extra cost.
+* **WordPress Developers & Agencies:** Build custom hospitality websites or hotel WordPress themes on a clean, template-overridable booking foundation.
+
+### Compatible Hotel WordPress Themes
+
+WP Hotel Booking works seamlessly with **any standard WordPress theme**. If you want a ready-made hotel design crafted specifically for the plugin, explore our dedicated themes:
+
+* **[Sailing – Hotel WordPress Theme](https://themeforest.net/item/hotel-wordpress-theme-sailing/13321455)** – Best-selling hotel WordPress theme built around WP Hotel Booking.
+* **[LuxStay – Hotel & BnB WordPress Theme](https://themeforest.net/item/travel-booking-hotel-wordpress-theme-hotel-wp/18828322)** – Modern WordPress theme tailored for hotels, villas, and B&Bs.
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/wp-hotel-booking` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Use the Settings->Plugin Name screen to configure the plugin
-4. (Make your instructions match the desired user flow for activating and installing your plugin. Include any steps that might be needed for explanatory purposes)
+= Automatic Installation =
+
+1. In your WordPress dashboard, go to **Plugins > Add New**.
+2. Search for **WP Hotel Booking**, then click **Install Now** and **Activate**.
+3. Upon activation, WP Hotel Booking automatically creates the essential booking pages (Hotel Rooms, Hotel Booking Search, Hotel Cart, Hotel Checkout, Hotel Account, Hotel Thank You, and Terms and Conditions).
+4. Go to **WP Hotel Booking > Settings** to configure your currency, tax rates, deposit options, payment gateways, and automated emails.
+5. Go to **Rooms > Add New Room** to add your room types, pricing plans, photo galleries, facilities, and extra options.
+
+= Manual Installation =
+
+1. Download the plugin ZIP file and extract it.
+2. Upload the `wp-hotel-booking` folder to the `/wp-content/plugins/` directory on your server.
+3. Activate **WP Hotel Booking** through the **Plugins** menu in WordPress.
+4. Configure your hotel settings under **WP Hotel Booking > Settings** and start creating rooms under **Rooms > Add New Room**.
 
 == Frequently Asked Questions ==
 
-= How many payment gateways does this hotel booking plugin offer? =
+= What payment gateways does WP Hotel Booking support? =
 
-Paypal, Stripe, Offline payment, Authorize.net
+WP Hotel Booking includes **Offline Payment** (bank transfer or pay on arrival) and **PayPal** (including PayPal REST API and Webhooks) built directly into the core plugin. You can also extend your site with free official add-ons on WordPress.org for **WooCommerce Payments**, **Stripe**, and **Authorize.Net**.
 
-= Can it has add-ons for hotel booking such as Pool, Airport? =
+= Can I add extra services such as airport shuttle, breakfast, or spa packages? =
 
-Yes.
+Yes. Under **WP Hotel Booking > Extra Options**, you can create unlimited optional or required add-on services priced per trip or per quantity, and assign them to specific rooms so guests can select them during booking.
+
+= Do I need to buy a specific WordPress theme to use WP Hotel Booking? =
+
+No. WP Hotel Booking is a standalone plugin designed to work with any standard WordPress theme. Dedicated hotel themes such as Sailing and LuxStay are optional if you want a pre-built hospitality design.
+
+= Does it support seasonal pricing, weekday rates, and deposits? =
+
+Yes. Each room supports a 7-day weekday pricing table (Monday through Sunday) plus unlimited date-range/seasonal pricing plans with a visual Price Calendar. You can also configure global percentage deposits under **WP Hotel Booking > Settings > General** or set custom fixed/percentage deposits per room.
+
+= Can guests book a room without creating an account? =
+
+Yes. Guest Checkout is built into the core plugin and can be enabled under **WP Hotel Booking > Settings > Checkout > General**, allowing visitors to complete reservations quickly without registering.
+
+= Does WP Hotel Booking support WPML and booking statistics? =
+
+Yes. Both **WPML for WP Hotel Booking** (for multilingual websites) and **Statistic for WP Hotel Booking** (for booking reports and revenue charts) are available as free official add-ons on WordPress.org.
 
 == Screenshots ==
 
