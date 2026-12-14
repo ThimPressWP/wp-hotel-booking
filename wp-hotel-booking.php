@@ -743,8 +743,10 @@ class WP_Hotel_Booking {
 		$checkout_page_url   = ! empty( hb_settings()->get( 'checkout_page_id' ) ) ? get_permalink( hb_settings()->get( 'checkout_page_id' ) ) : '';
 		$currency            = get_option( 'tp_hotel_booking_currency', 'USD' );
 		$currency_symbol     = hb_get_currency_symbol( $currency );
-		$thousands_separator = get_option( 'tp_hotel_booking_price_thousands_separator' ) ? get_option( 'tp_hotel_booking_price_thousands_separator' ) : ',';
-		$decimals_separator  = get_option( 'tp_hotel_booking_price_decimals_separator' ) ? get_option( 'tp_hotel_booking_price_decimals_separator' ) : '.';
+		$thousands_separator = wp_strip_all_tags( (string) get_option( 'tp_hotel_booking_price_thousands_separator', ',' ) );
+		$thousands_separator = '' !== $thousands_separator ? $thousands_separator : ',';
+		$decimals_separator  = wp_strip_all_tags( (string) get_option( 'tp_hotel_booking_price_decimals_separator', '.' ) );
+		$decimals_separator  = '' !== $decimals_separator ? $decimals_separator : '.';
 		$number_decimal      = get_option( 'tp_hotel_booking_price_number_of_decimal' ) ? get_option( 'tp_hotel_booking_price_number_of_decimal' ) : '0';
 		$frontend_date_format = hb_get_frontend_date_format();
 		$flatpickr_date_format = hb_convert_php_date_format_to_flatpickr( $frontend_date_format );
@@ -764,7 +766,7 @@ class WP_Hotel_Booking {
 				meta_key: {
 					prefix: '_hb_'
 				},
-				date_format: '<?php echo get_option( 'date_format' ); ?>',
+				date_format: <?php echo wp_json_encode( (string) get_option( 'date_format' ) ); ?>,
 				frontend_date_format: '<?php echo esc_js( $frontend_date_format ); ?>',
 				flatpickr_date_format: '<?php echo esc_js( $flatpickr_date_format ); ?>',
 				first_day_of_week: <?php echo (int) $first_day_of_week; ?>,
@@ -772,11 +774,11 @@ class WP_Hotel_Booking {
 				nonce: '<?php echo esc_js( $booking_nonce ); ?>',
 				timezone: '<?php echo esc_html( current_time( 'timestamp' ) ); ?>',
 				min_booking_date: <?php echo esc_html( $min_booking_date ); ?>,
-				wphb_rest_url: '<?php echo get_rest_url(); ?>',
+				wphb_rest_url: <?php echo wp_json_encode( esc_url_raw( get_rest_url() ) ); ?>,
 				wphb_rest_nonce: '<?php echo esc_js( $rest_nonce ); ?>',
 				is_page_search: <?php echo is_page( hb_get_page_id( 'search' ) ) ? 1 : 0; ?>,
-				url_page_search: '<?php echo get_permalink( hb_get_page_id( 'search' ) ); ?>',
-				url_page_rooms: '<?php echo get_permalink( hb_get_page_id( 'rooms' ) ); ?>',
+				url_page_search: <?php echo wp_json_encode( esc_url_raw( (string) get_permalink( hb_get_page_id( 'search' ) ) ) ); ?>,
+				url_page_rooms: <?php echo wp_json_encode( esc_url_raw( (string) get_permalink( hb_get_page_id( 'rooms' ) ) ) ); ?>,
 				room_id: <?php echo isset( $screen->id ) && $screen->id == 'hb_room' ? get_the_ID() : 0; ?>,
 				block_dates:
 				<?php
@@ -788,13 +790,13 @@ class WP_Hotel_Booking {
 				echo json_encode( $selected_block );
 				?>
 				,
-				currency: '<?php echo $currency; ?>',
-				currency_symbol: '<?php echo $currency_symbol; ?>',
-				currency_position: '<?php echo get_option( 'tp_hotel_booking_price_currency_position', 'left' ); ?>',
-				thousands_separator: '<?php echo $thousands_separator; ?>',
-				decimals_separator: '<?php echo $decimals_separator; ?>',
-				number_decimal: '<?php echo $number_decimal; ?>',
-				user_id: '<?php echo get_current_user_id(); ?>',
+				currency: <?php echo wp_json_encode( (string) $currency ); ?>,
+				currency_symbol: <?php echo wp_json_encode( (string) $currency_symbol ); ?>,
+				currency_position: <?php echo wp_json_encode( (string) get_option( 'tp_hotel_booking_price_currency_position', 'left' ) ); ?>,
+				thousands_separator: <?php echo wp_json_encode( $thousands_separator ); ?>,
+				decimals_separator: <?php echo wp_json_encode( $decimals_separator ); ?>,
+				number_decimal: <?php echo wp_json_encode( (string) $number_decimal ); ?>,
+				user_id: '<?php echo (int) get_current_user_id(); ?>',
 				include_tax:'<?php echo hb_price_including_tax() ? (float) WPHB_Settings::instance()->get( 'tax' ) : 0; ?>',
 			}
 		</script>
