@@ -157,11 +157,20 @@ class WPHB_Helpers {
 			return $default;
 		}
 
-		$format = function_exists( 'hb_get_frontend_date_format' ) ? hb_get_frontend_date_format() : 'Y/m/d';
-		$parsed = \DateTime::createFromFormat( '!' . $format, $date );
+		$formats = function_exists( 'hb_get_supported_frontend_date_formats' )
+			? array_keys( hb_get_supported_frontend_date_formats() )
+			: array( 'Y/m/d' );
 
-		if ( $parsed && $parsed->format( $format ) === $date ) {
-			return $date;
+		if ( function_exists( 'hb_get_frontend_date_format' ) ) {
+			$formats[] = hb_get_frontend_date_format();
+			$formats   = array_unique( $formats );
+		}
+
+		foreach ( $formats as $format ) {
+			$parsed = \DateTime::createFromFormat( '!' . $format, $date );
+			if ( $parsed && $parsed->format( $format ) === $date ) {
+				return $date;
+			}
 		}
 
 		return $default;
