@@ -135,7 +135,15 @@ class WPHB_Helpers {
 			return false;
 		}
 
-		return 'publish' === $post->post_status || current_user_can( 'read_post', $room_id );
+		if ( 'publish' !== $post->post_status && ! current_user_can( 'read_post', $room_id ) ) {
+			return false;
+		}
+
+		if ( post_password_required( $post ) && ! current_user_can( 'edit_post', $room_id ) ) {
+			return false;
+		}
+
+		return true;
 	}
 
 	/**

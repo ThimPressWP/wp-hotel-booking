@@ -1746,11 +1746,12 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 		);
 
 		$where = $wpdb->prepare(
-			' WHERE
+			" WHERE
 				rooms.post_type = %s
 				AND rooms.post_status = %s
+				AND rooms.post_password = ''
 				AND pm2.meta_value >= %d
-				AND pm3.meta_value >= %d',
+				AND pm3.meta_value >= %d",
 			'hb_room',
 			'publish',
 			$max_child,
