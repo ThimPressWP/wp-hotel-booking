@@ -41,7 +41,8 @@ class WPHB_Room_Booking_Available {
 	 * to calculate available room
 	 */
 	public function order_changes_status( $booking_id = null, $old_status = null, $new_status = null ) {
-		if ( ! ( $booking_id || $new_status ) ) {
+		$booking_id = absint( $booking_id );
+		if ( ! $booking_id || ! $new_status ) {
 			return;
 		}
 
@@ -50,21 +51,33 @@ class WPHB_Room_Booking_Available {
 		}
 
 		$order_items = hb_get_order_items( $booking_id );
+		// Track processed room IDs so a room with multiple items in one booking is only updated once.
+		$seen_rooms  = array();
 
 		if ( ! empty( $order_items ) ) {
 			foreach ( $order_items as $item ) {
-				$room_id = hb_get_order_item_meta( $item->order_item_id, 'product_id', true );
-				if ( $room_id ) {
-					$date_booked = WPHB_Room::instance( $room_id )->get_dates_booked();
-					if ( ! empty( $date_booked ) ) {
-						// Update status for date_booked.
-						$date_booked[ $booking_id ]['status'] = 'hb-' . $new_status;
+				$room_id = absint( hb_get_order_item_meta( $item->order_item_id, 'product_id', true ) );
+				if ( ! $room_id || isset( $seen_rooms[ $room_id ] ) ) {
+					continue;
+				}
+				$seen_rooms[ $room_id ] = true;
 
+				$date_booked = WPHB_Room::instance( $room_id )->get_dates_booked();
+				if ( ! empty( $date_booked ) && is_array( $date_booked ) ) {
+					$updated = false;
+					// Update status for all entries belonging to this booking (both legacy "$booking_id" and "{$booking_id}_{$item_id}" keys).
+					foreach ( $date_booked as $booked_key => $entry ) {
+						if ( 0 === strpos( $booked_key . '_', $booking_id . '_' ) ) {
+							$date_booked[ $booked_key ]['status'] = 'hb-' . $new_status;
+							$updated                              = true;
+						}
+					}
+					if ( $updated ) {
 						update_post_meta( $room_id, '_hb_dates_booked', $date_booked );
 					}
-
-					$this->calculate_dates_available( $room_id );
 				}
+
+				$this->calculate_dates_available( $room_id );
 			}
 		}
 	}
@@ -98,22 +111,33 @@ class WPHB_Room_Booking_Available {
 	 * @return void
 	 */
 	public function remove_order( $booking_id ) {
-		if ( get_post_type( $booking_id ) != 'hb_booking' ) {
+		$booking_id = absint( $booking_id );
+		if ( ! $booking_id || get_post_type( $booking_id ) != 'hb_booking' ) {
 			return;
 		}
 
 		$order_items = hb_get_order_items( $booking_id );
+		// Track processed room IDs so each room's meta is only rewritten once.
+		$seen_rooms  = array();
 
 		if ( ! empty( $order_items ) ) {
 			foreach ( $order_items as $item ) {
-				$room_id = hb_get_order_item_meta( $item->order_item_id, 'product_id', true );
-				if ( $room_id ) {
-					$room_order_booked = WPHB_Room::instance( $room_id )->get_dates_booked();
-					if ( ! empty( $room_order_booked ) ) {
-						unset( $room_order_booked[ $booking_id ] );
-						update_post_meta( $room_id, '_hb_dates_booked', $room_order_booked );
-						$this->calculate_dates_available( $room_id );
+				$room_id = absint( hb_get_order_item_meta( $item->order_item_id, 'product_id', true ) );
+				if ( ! $room_id || isset( $seen_rooms[ $room_id ] ) ) {
+					continue;
+				}
+				$seen_rooms[ $room_id ] = true;
+
+				$room_order_booked = WPHB_Room::instance( $room_id )->get_dates_booked();
+				if ( ! empty( $room_order_booked ) && is_array( $room_order_booked ) ) {
+					// Remove all entries belonging to this booking (both legacy "$booking_id" and "{$booking_id}_{$item_id}" keys).
+					foreach ( array_keys( $room_order_booked ) as $booked_key ) {
+						if ( 0 === strpos( $booked_key . '_', $booking_id . '_' ) ) {
+							unset( $room_order_booked[ $booked_key ] );
+						}
 					}
+					update_post_meta( $room_id, '_hb_dates_booked', $room_order_booked );
+					$this->calculate_dates_available( $room_id );
 				}
 			}
 		}

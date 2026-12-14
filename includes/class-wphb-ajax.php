@@ -884,6 +884,10 @@ class WPHB_Ajax {
 		$order_id      = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
 		if ( $order_item_id ) {
 			hb_remove_order_item( $order_item_id );
+			if ( $order_id ) {
+				// Refresh room booked dates after removing the order item.
+				WPHB_Booking::instance( $order_id )->update_room_booking( $order_id );
+			}
 
 			$post = get_post( $order_id );
 			ob_start();
@@ -914,6 +918,10 @@ class WPHB_Ajax {
 			foreach ( $_POST['order_item_id'] as $key => $o_i_d ) {
 				$o_i_d = absint( $o_i_d );
 				hb_remove_order_item( $o_i_d );
+			}
+			if ( $order_id ) {
+				// Refresh room booked dates after removing the selected order items.
+				WPHB_Booking::instance( $order_id )->update_room_booking( $order_id );
 			}
 		}
 

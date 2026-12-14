@@ -3306,14 +3306,17 @@ if ( ! function_exists( 'hb_get_room_blocked_dates' ) ) {
 		}
 
 		$booked_qty_per_night = array();
-		$processed_order_ids  = array();
+		// Track processed item IDs (from new "{$booking_id}_{$item_id}" keys) and legacy booking IDs (from old "$booking_id" keys) to avoid double-counting in Source 2b.
+		$processed_item_ids         = array();
+		$processed_legacy_order_ids = array();
 
 		// 2a. From _hb_dates_booked post meta
 		$dates_booked_meta = get_post_meta( $room_id, '_hb_dates_booked', true );
 		if ( is_array( $dates_booked_meta ) && ! empty( $dates_booked_meta ) ) {
-			foreach ( $dates_booked_meta as $order_id => $data_order ) {
-				$order_id = absint( $order_id );
-				$status   = isset( $data_order['status'] ) ? (string) $data_order['status'] : '';
+			foreach ( $dates_booked_meta as $booked_key => $data_order ) {
+				// Split "{$booking_id}_{$item_id}" into [$order_id, $item_id]; legacy "$booking_id" keys default $item_id to 0.
+				list( $order_id, $item_id ) = array_pad( array_map( 'absint', explode( '_', (string) $booked_key, 2 ) ), 2, 0 );
+				$status                     = isset( $data_order['status'] ) ? (string) $data_order['status'] : '';
 				if ( ! in_array( $status, array( 'hb-completed', 'hb-processing', 'completed', 'processing' ), true ) ) {
 					continue;
 				}
@@ -3324,7 +3327,11 @@ if ( ! function_exists( 'hb_get_room_blocked_dates' ) ) {
 					if ( $post_status && ! in_array( $post_status, array( 'hb-completed', 'hb-processing' ), true ) ) {
 						continue;
 					}
-					$processed_order_ids[] = $order_id;
+					if ( $item_id > 0 ) {
+						$processed_item_ids[] = $item_id;
+					} else {
+						$processed_legacy_order_ids[] = $order_id;
+					}
 				}
 
 				$qty = isset( $data_order['quantity'] ) ? absint( $data_order['quantity'] ) : 1;
@@ -3354,6 +3361,7 @@ if ( ! function_exists( 'hb_get_room_blocked_dates' ) ) {
 
 			$order_rows = $wpdb->get_results( $wpdb->prepare(
 				"SELECT oi.order_id,
+				        oi.order_item_id,
 				        MAX(CASE WHEN oim.meta_key = 'check_in_date' THEN oim.meta_value END) AS check_in_date,
 				        MAX(CASE WHEN oim.meta_key = 'check_out_date' THEN oim.meta_value END) AS check_out_date,
 				        MAX(CASE WHEN oim.meta_key = 'qty' THEN oim.meta_value END) AS qty
@@ -3375,8 +3383,9 @@ if ( ! function_exists( 'hb_get_room_blocked_dates' ) ) {
 			if ( ! empty( $order_rows ) ) {
 				foreach ( $order_rows as $row ) {
 					$order_id = absint( $row->order_id );
+					$item_id  = absint( $row->order_item_id );
 					// Skip if already processed in Source 2a
-					if ( in_array( $order_id, $processed_order_ids, true ) ) {
+					if ( in_array( $item_id, $processed_item_ids, true ) || in_array( $order_id, $processed_legacy_order_ids, true ) ) {
 						continue;
 					}
 

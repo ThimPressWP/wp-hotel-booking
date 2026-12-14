@@ -406,47 +406,75 @@ class WPHB_Booking {
 	 * @param booking_id The ID of the booking to update.
 	 */
 	public function update_room_booking( $booking_id ) {
+		$booking_id = absint( $booking_id );
 		if ( empty( $booking_id ) ) {
 			return;
 		}
 
 		$order_items    = hb_get_order_items( $booking_id );
 		$booking_status = get_post_status( $booking_id );
-		$list_rooms     = array();
+		// Previously associated rooms so removed rooms also have stale entries cleared.
+		$old_rooms      = get_post_meta( $booking_id, '_hb_order_list_rooms', true );
+		// Group order items by room ID so multiple stays for the same room don't overwrite each other.
+		$items_by_room  = array();
+
 		if ( ! empty( $order_items ) ) {
 			foreach ( $order_items as $item ) {
-				$room_id = hb_get_order_item_meta( $item->order_item_id, 'product_id', true );
-
+				$room_id = absint( hb_get_order_item_meta( $item->order_item_id, 'product_id', true ) );
 				if ( $room_id ) {
-					$dates_booked      = array();
-					$order_date_booked = get_post_meta( $room_id, '_hb_dates_booked', true );
-					if ( ! is_array( $order_date_booked ) || empty( $order_date_booked ) ) {
-						$order_date_booked = array();
-					}
-					$quantity         = absint( get_post_meta( $room_id, '_hb_num_of_rooms', true ) );
-					$quantity_booking = absint( hb_get_order_item_meta( $item->order_item_id, 'qty', true ) );
+					$items_by_room[ $room_id ][] = $item;
+				}
+			}
+		}
 
+		$list_rooms      = array_keys( $items_by_room );
+		// Include both current and previously linked rooms to clean up any removed room items.
+		$rooms_to_update = array_filter( array_unique( array_merge( $list_rooms, is_array( $old_rooms ) ? array_map( 'absint', $old_rooms ) : array() ) ) );
+
+		foreach ( $rooms_to_update as $room_id ) {
+			$order_date_booked = get_post_meta( $room_id, '_hb_dates_booked', true );
+			$order_date_booked = is_array( $order_date_booked ) ? $order_date_booked : array();
+
+			// Remove all existing entries for this booking before rewriting.
+			// Appending '_' matches both legacy "$booking_id" keys and new "{$booking_id}_{$item_id}" keys without matching other IDs (e.g. 12 vs 123).
+			foreach ( array_keys( $order_date_booked ) as $booked_key ) {
+				if ( 0 === strpos( $booked_key . '_', $booking_id . '_' ) ) {
+					unset( $order_date_booked[ $booked_key ] );
+				}
+			}
+
+			if ( ! empty( $items_by_room[ $room_id ] ) ) {
+				$quantity = absint( get_post_meta( $room_id, '_hb_num_of_rooms', true ) );
+
+				foreach ( $items_by_room[ $room_id ] as $item ) {
+					$quantity_booking = absint( hb_get_order_item_meta( $item->order_item_id, 'qty', true ) );
 					if ( $quantity >= $quantity_booking ) {
-						$checkin   = gmdate( 'Y-m-d', absint( hb_get_order_item_meta( $item->order_item_id, 'check_in_date' ) ) );
-						$checkout  = gmdate( 'Y-m-d', absint( hb_get_order_item_meta( $item->order_item_id, 'check_out_date' ) ) );
-						$date_next = $checkin;
+						$dates_booked = array();
+						$checkin      = gmdate( 'Y-m-d', absint( hb_get_order_item_meta( $item->order_item_id, 'check_in_date' ) ) );
+						$checkout     = gmdate( 'Y-m-d', absint( hb_get_order_item_meta( $item->order_item_id, 'check_out_date' ) ) );
+						$date_next    = $checkin;
 						while ( $date_next <= $checkout ) {
 							$dates_booked[] = strtotime( $date_next );
 							$date_next      = gmdate( 'Y-m-d', strtotime( $date_next . ' +1 day' ) );
 						}
 
-						$order_date_booked[ $booking_id ] = array(
+						// Key by "{$booking_id}_{$order_item_id}" so multiple stays for the same room in one order are stored independently.
+						$order_date_booked[ $booking_id . '_' . absint( $item->order_item_id ) ] = array(
 							'dates_booked' => $dates_booked,
 							'quantity'     => $quantity_booking,
 							'status'       => $booking_status,
 						);
-						update_post_meta( $room_id, '_hb_dates_booked', $order_date_booked );
 					}
-					$list_rooms[] = $room_id;
 				}
 			}
-			update_post_meta( $booking_id, '_hb_order_list_rooms', $list_rooms );
+
+			update_post_meta( $room_id, '_hb_dates_booked', $order_date_booked );
+			if ( class_exists( 'WPHB_Room_Booking_Available' ) ) {
+				WPHB_Room_Booking_Available::instance()->calculate_dates_available( $room_id );
+			}
 		}
+
+		update_post_meta( $booking_id, '_hb_order_list_rooms', $list_rooms );
 	}
 
 	/**
