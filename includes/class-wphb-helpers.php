@@ -116,4 +116,20 @@ class WPHB_Helpers {
 
 		return join( ',', $arr_formatted );
 	}
+
+	/**
+	 * Check whether a room can be accessed through public booking or REST requests.
+	 *
+	 * @param int $room_id Room ID.
+	 * @return bool
+	 */
+	public static function can_access_room( $room_id ): bool {
+		$post = $room_id ? get_post( $room_id ) : null;
+
+		if ( ! $post || WPHB_ROOM_CT !== $post->post_type ) {
+			return false;
+		}
+
+		return 'publish' === $post->post_status || current_user_can( 'read_post', $room_id );
+	}
 }

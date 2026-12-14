@@ -100,22 +100,6 @@ class WPHB_Ajax {
 	}
 
 	/**
-	 * Check whether a room can be accessed through public booking requests.
-	 *
-	 * @param int $room_id Room ID.
-	 * @return bool
-	 */
-	private static function current_user_can_access_room( $room_id ) {
-		$post = $room_id ? get_post( $room_id ) : null;
-
-		if ( ! $post || 'hb_room' !== $post->post_type ) {
-			return false;
-		}
-
-		return 'publish' === $post->post_status || current_user_can( 'read_post', $room_id );
-	}
-
-	/**
 	 * It creates a page
 	 */
 	static function create_pages() {
@@ -465,7 +449,7 @@ class WPHB_Ajax {
 				throw new Exception( __( 'Room ID is invalid.', 'wp-hotel-booking' ) );
 			}
 
-			if ( ! self::current_user_can_access_room( $room_id ) ) {
+			if ( ! WPHB_Helpers::can_access_room( $room_id ) ) {
 				throw new Exception( __( 'Room ID is not exists.', 'wp-hotel-booking' ) );
 			}
 
