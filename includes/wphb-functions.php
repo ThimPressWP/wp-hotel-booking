@@ -750,6 +750,11 @@ if ( ! function_exists( 'hb_get_request' ) ) {
 				}
 		}
 
+		if ( in_array( $name, array( 'check_in_date', 'check_out_date' ), true ) && $return !== $default ) {
+			$validated = WPHB_Helpers::sanitize_date_param( $return, '' );
+			$return    = '' !== $validated ? $validated : $default;
+		}
+
 		return $return;
 	}
 }

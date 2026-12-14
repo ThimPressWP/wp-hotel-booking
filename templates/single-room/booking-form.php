@@ -76,7 +76,7 @@ $total_price = $room->amount_singular + $extra_price;
 				}
 				
 				if ( $error_message ) {  // show error
-					echo $error_message; 
+					echo wp_kses_post( $error_message );
 				} 
 			?>
 		</div>

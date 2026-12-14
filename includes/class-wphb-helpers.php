@@ -89,6 +89,11 @@ class WPHB_Helpers {
 				$values = $_REQUEST ?? [];
 		}
 
+		if ( in_array( $key, array( 'check_in_date', 'check_out_date' ), true ) && isset( $values[ $key ] ) && '' !== $values[ $key ] ) {
+			$validated = self::sanitize_date_param( $values[ $key ], '' );
+			return '' !== $validated ? $validated : $default;
+		}
+
 		return self::sanitize_params_submitted( $values[ $key ] ?? $default, $sanitize_type );
 	}
 
@@ -131,5 +136,34 @@ class WPHB_Helpers {
 		}
 
 		return 'publish' === $post->post_status || current_user_can( 'read_post', $room_id );
+	}
+
+	/**
+	 * Validate and sanitize a date parameter against the plugin's Calendar Date Format.
+	 *
+	 * Prevents content injection by rejecting arbitrary text, URLs, or HTML.
+	 *
+	 * @param mixed  $value   Raw input value.
+	 * @param string $default Fallback value if input is empty or invalid.
+	 * @return string
+	 */
+	public static function sanitize_date_param( $value, string $default = '' ): string {
+		if ( ! is_scalar( $value ) ) {
+			return $default;
+		}
+
+		$date = sanitize_text_field( wp_unslash( (string) $value ) );
+		if ( '' === $date ) {
+			return $default;
+		}
+
+		$format = function_exists( 'hb_get_frontend_date_format' ) ? hb_get_frontend_date_format() : 'Y/m/d';
+		$parsed = \DateTime::createFromFormat( '!' . $format, $date );
+
+		if ( $parsed && $parsed->format( $format ) === $date ) {
+			return $date;
+		}
+
+		return $default;
 	}
 }
