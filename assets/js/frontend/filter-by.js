@@ -40,11 +40,12 @@
     const renderPriceNumber = (price) => {
         const numberDecimals = hotel_settings.number_decimal || 0;
         const thousandsSeparator = hotel_settings.thousands_separator || '';
+        const decimalsSeparator = hotel_settings.decimals_separator || '.';
 
-        price = (price / 1).toFixed(numberDecimals);
-        price = price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
+        const parts = (price / 1).toFixed(numberDecimals).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
 
-        return price;
+        return parts.join(decimalsSeparator);
     };
 
     const hbPriceSlider = () => {

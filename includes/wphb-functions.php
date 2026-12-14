@@ -1450,8 +1450,8 @@ if ( ! function_exists( 'hb_format_price' ) ) {
 	function hb_format_price( $price, $with_currency = true, $override = true ) {
 		$settings                  = WPHB_Settings::instance();
 		$position                  = $settings->get( 'price_currency_position' );
-		$price_thousands_separator = wp_strip_all_tags( (string) $settings->get( 'price_thousands_separator', ',' ) );
-		$price_decimals_separator  = wp_strip_all_tags( (string) $settings->get( 'price_decimals_separator', '.' ) );
+		$price_thousands_separator = strip_tags( (string) $settings->get( 'price_thousands_separator', ',' ) );
+		$price_decimals_separator  = strip_tags( (string) $settings->get( 'price_decimals_separator', '.' ) );
 		$price_number_of_decimal   = (int) $settings->get( 'price_number_of_decimal', 2 );
 		$price                     = (float) $price;
 

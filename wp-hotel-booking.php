@@ -743,10 +743,8 @@ class WP_Hotel_Booking {
 		$checkout_page_url   = ! empty( hb_settings()->get( 'checkout_page_id' ) ) ? get_permalink( hb_settings()->get( 'checkout_page_id' ) ) : '';
 		$currency            = get_option( 'tp_hotel_booking_currency', 'USD' );
 		$currency_symbol     = hb_get_currency_symbol( $currency );
-		$thousands_separator = wp_strip_all_tags( (string) get_option( 'tp_hotel_booking_price_thousands_separator', ',' ) );
-		$thousands_separator = '' !== $thousands_separator ? $thousands_separator : ',';
-		$decimals_separator  = wp_strip_all_tags( (string) get_option( 'tp_hotel_booking_price_decimals_separator', '.' ) );
-		$decimals_separator  = '' !== $decimals_separator ? $decimals_separator : '.';
+		$thousands_separator = strip_tags( (string) get_option( 'tp_hotel_booking_price_thousands_separator', ',' ) );
+		$decimals_separator  = strip_tags( (string) get_option( 'tp_hotel_booking_price_decimals_separator', '.' ) );
 		$number_decimal      = get_option( 'tp_hotel_booking_price_number_of_decimal' ) ? get_option( 'tp_hotel_booking_price_number_of_decimal' ) : '0';
 		$frontend_date_format = hb_get_frontend_date_format();
 		$flatpickr_date_format = hb_convert_php_date_format_to_flatpickr( $frontend_date_format );
