@@ -3,7 +3,7 @@
  * Template archive rooms
  *
  * @since 2.1.8
- * @version 1.0.0
+ * @version 2.3.8
  */
 
 namespace WPHB\TemplateHooks;
@@ -49,17 +49,19 @@ class ArchiveRoomTemplate {
 		} else {
 			$room_type = hb_get_request( 'room_type', '' );
 		}
-		$paged = get_query_var( 'paged' ) ?: hb_get_request( 'paged', 1, 'int' );
-		$atts  = array(
+		$paged     = max( 1, absint( get_query_var( 'paged' ) ?: hb_get_request( 'paged', 1 ) ) );
+		$min_price = hb_get_request( 'min_price', 0 );
+		$max_price = hb_get_request( 'max_price', '' );
+		$atts      = array(
 			'check_in_date'  => hb_get_request( 'check_in_date', date( 'Y/m/d' ) ),
 			'check_out_date' => hb_get_request( 'check_out_date', date( 'Y/m/d', strtotime( '+1 day' ) ) ),
-			'adults'         => hb_get_request( 'adults', 1 ),
-			'max_child'      => hb_get_request( 'max_child', 0 ),
-			'room_qty'       => hb_get_request( 'room_qty', 1 ),
+			'adults'         => max( 1, absint( hb_get_request( 'adults', 1 ) ) ),
+			'max_child'      => absint( hb_get_request( 'max_child', 0 ) ),
+			'room_qty'       => max( 1, absint( hb_get_request( 'room_qty', 1 ) ) ),
 			'widget_search'  => false,
 			'hb_page'        => $paged,
-			'min_price'      => hb_get_request( 'min_price', 0 ),
-			'max_price'      => hb_get_request( 'max_price', '' ),
+			'min_price'      => is_numeric( $min_price ) ? (float) $min_price : 0,
+			'max_price'      => '' !== $max_price && is_numeric( $max_price ) ? (float) $max_price : '',
 			'rating'         => hb_get_request( 'rating', '' ),
 			'room_type'      => $room_type,
 			'sort_by'        => hb_get_request( 'sort_by', 'date-desc' ),
@@ -210,29 +212,29 @@ class ArchiveRoomTemplate {
 
 	public function check_room_availability( $atts ) {
 		$title          = sprintf( '<h3>%s</h3>', __( 'Check availability', 'wp-hotel-booking' ) );
-		$check_in_date  = hb_get_request( 'check_in_date', date( 'Y/m/d' ) );
-		$check_out_date = hb_get_request( 'check_out_date', date( 'Y/m/d', strtotime( '+1 day' ) ) );
-		$adults         = hb_get_request( 'adults', 1 );
-		$max_child      = hb_get_request( 'max_child', 0 );
-		$room_qty       = hb_get_request( 'room_qty', 1 );
+		$check_in_date  = \WPHB_Helpers::sanitize_date_param( $atts['check_in_date'] ?? '', date( 'Y/m/d' ) );
+		$check_out_date = \WPHB_Helpers::sanitize_date_param( $atts['check_out_date'] ?? '', date( 'Y/m/d', strtotime( '+1 day' ) ) );
+		$adults         = max( 1, absint( $atts['adults'] ?? 1 ) );
+		$max_child      = absint( $atts['max_child'] ?? 0 );
+		$room_qty       = max( 1, absint( $atts['room_qty'] ?? 1 ) );
 
-		$check_in_date_html  = $this->date_field( __( 'Check-in Date', 'wp-hotel-booking' ), 'check_in_date', $atts['check_in_date'] );
-		$check_out_date_html = $this->date_field( __( 'Check-out Date', 'wp-hotel-booking' ), 'check_out_date', $atts['check_out_date'] );
+		$check_in_date_html  = $this->date_field( __( 'Check-in Date', 'wp-hotel-booking' ), 'check_in_date', $check_in_date );
+		$check_out_date_html = $this->date_field( __( 'Check-out Date', 'wp-hotel-booking' ), 'check_out_date', $check_out_date );
 		$adults_html         = $this->dropdown_selector(
 			__( 'Adults', 'wp-hotel-booking' ),
 			'adults_capacity',
-			$atts['adults']
+			$adults
 		);
 		$child_html          = $this->dropdown_selector(
 			__( 'Children', 'wp-hotel-booking' ),
 			'max_child',
-			$atts['max_child'],
+			$max_child,
 			0
 		);
 		$quantity_html       = $this->dropdown_selector(
 			__( 'Rooms', 'wp-hotel-booking' ),
 			'room_qty',
-			$atts['room_qty'],
+			$room_qty
 		);
 		$button_html         = sprintf( '<div class="hb-form-field-input"><button type="submit" class="rooms-check-avaibility">%s</button></div>', __( 'Check availability', 'wp-hotel-booking' ) );
 
@@ -275,12 +277,14 @@ class ArchiveRoomTemplate {
 
 	public function dropdown_selector( $label = '', $name = '', $value = 1, $min = 1 ) {
 
+		$min            = absint( $min );
+		$value          = max( $min, absint( $value ) );
 		$label          = sprintf( '<label>%s</label>', esc_html( $label ) );
 		$input_html     = sprintf(
 			'<div class="hb-form-field-input hb-input-field-number">
-		        <input type="number" step="1" min="%1$d" name="%2$s" value="%3$s" />
+		        <input type="number" step="1" min="%1$d" name="%2$s" value="%3$d" />
 		    </div>',
-		    absint( $min ), esc_attr( $name ), esc_attr( $value )
+		    $min, esc_attr( $name ), $value
 		);
 		$nav_number_html = sprintf(
 			'<div class="hb-form-field-list nav-number-input-field">

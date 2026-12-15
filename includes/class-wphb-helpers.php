@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking Helpers.
  *
- * @since         1.9.10
+ * @since         2.3.8
  * @package       WP_Hotel_Booking/Classes
  * @category      Classes
  * @author        tungnx
@@ -161,7 +161,7 @@ class WPHB_Helpers {
 		}
 
 		$date = sanitize_text_field( wp_unslash( (string) $value ) );
-		if ( '' === $date ) {
+		if ( '' === $date || false !== strpos( $date, '[' ) || false !== strpos( $date, ']' ) ) {
 			return $default;
 		}
 

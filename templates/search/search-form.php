@@ -6,7 +6,7 @@
  *
  * @author  ThimPress, leehld
  * @package WP-Hotel-Booking/Templates
- * @version 1.9.7
+ * @version 2.3.8
  */
 
 /**
@@ -16,8 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 $check_in_date  = hb_get_request( 'check_in_date' );
 $check_out_date = hb_get_request( 'check_out_date' );
-$adults         = hb_get_request( 'adults', 0 );
-$max_child      = hb_get_request( 'max_child', 0 );
+$adults         = absint( hb_get_request( 'adults', 0 ) );
+$max_child      = absint( hb_get_request( 'max_child', 0 ) );
 $uniqid         = uniqid();
 
 ?>

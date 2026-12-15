@@ -18,9 +18,9 @@ $check_out_date = $room->get_data( 'check_out_date' ) ?: date( 'Y/m/d', strtotim
 if ( strtotime( $check_out_date ) <= strtotime( $check_in_date ) ) {
 	$check_out_date = date( 'Y/m/d', strtotime( $check_in_date . " +{$minium_booking_night} day" ) );
 }
-$adults         = hb_get_request( 'adults', 1 );
-$children       = hb_get_request( 'max_child', 0 );
-$room_qty       = $room->get_data( 'quantity' ) ?? 1;
+$adults         = max( 1, absint( hb_get_request( 'adults', 1 ) ) );
+$children       = absint( hb_get_request( 'max_child', 0 ) );
+$room_qty       = max( 1, absint( $room->get_data( 'quantity' ) ?? 1 ) );
 
 $available_qty = hotel_booking_get_room_available(
 	$room_id,

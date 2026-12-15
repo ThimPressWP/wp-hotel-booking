@@ -6,7 +6,7 @@
  *
  * @author  ThimPress, leehld
  * @package WP-Hotel-Booking/Templates
- * @version 2.3.7
+ * @version 2.3.8
  */
 
 /**
@@ -16,8 +16,10 @@ defined( 'ABSPATH' ) || exit;
 
 $check_in_date  = hb_get_request( 'check_in_date' );
 $check_out_date = hb_get_request( 'check_out_date' );
-$adults         = hb_get_request( 'adults', '' );
-$max_child      = hb_get_request( 'max_child', '' );
+$adults_raw     = hb_get_request( 'adults', '' );
+$max_child_raw  = hb_get_request( 'max_child', '' );
+$adults         = '' !== $adults_raw && is_numeric( $adults_raw ) ? absint( $adults_raw ) : '';
+$max_child      = '' !== $max_child_raw && is_numeric( $max_child_raw ) ? absint( $max_child_raw ) : '';
 $uniqid         = uniqid();
 $page_search    = hb_get_page_id( 'search' );
 
@@ -108,7 +110,7 @@ if ( $args && isset( $args['atts'] ) ) {
 							'max'               => 20,
 							'show_option_none'  => __( 'Number of rooms', 'wp-hotel-booking' ),
 							'option_none_value' => '',
-							'selected'          => $atts['room_qty'] ?: hb_get_request( 'room_qty', 1 ),
+							'selected'          => ! empty( $atts['room_qty'] ) ? absint( $atts['room_qty'] ) : max( 1, absint( hb_get_request( 'room_qty', 1 ) ) ),
 						)
 					);
 					?>

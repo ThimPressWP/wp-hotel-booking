@@ -7,6 +7,9 @@ defined( 'ABSPATH' ) || exit();
 global $hb_settings;
 global $post;
 
+$min_price_request = hb_get_request( 'min_price' );
+$max_price_request = hb_get_request( 'max_price' );
+
 $fields = apply_filters(
 	'hotel_booking/shortcode/search-filter-v2/field/fields',
 	array(
@@ -14,8 +17,8 @@ $fields = apply_filters(
 			'min_price'  => $atts['min_price'] ?? $hb_settings->get( 'filter_price_min', 0 ),
 			'max_price'  => $atts['max_price'] ?? $hb_settings->get( 'filter_price_max', 100 ),
 			'step_price' => $atts['step_price'] ?? $hb_settings->get( 'filter_price_step', 1 ),
-			'min_value'  => hb_get_request( 'min_price' ),
-			'max_value'  => hb_get_request( 'max_price' ),
+			'min_value'  => is_numeric( $min_price_request ) ? (float) $min_price_request : '',
+			'max_value'  => is_numeric( $max_price_request ) ? (float) $max_price_request : '',
 		),
 		'rating' => array(),
 		'types'  => array(),

@@ -6,7 +6,7 @@
  *
  * @author  ThimPress, leehld
  * @package WP-Hotel-Booking/Templates
- * @version 1.6
+ * @version 2.3.8
  */
 
 /**
@@ -22,9 +22,9 @@ $check_out_date = hb_get_request( 'check_out_date', date( 'Y/m/d', strtotime( "+
 if ( strtotime( $check_out_date ) <= strtotime( $check_in_date ) ) {
 	$check_out_date = date( 'Y/m/d', strtotime( $check_in_date . " +{$minium_booking_night} day" ) );
 }
-$adults         = hb_get_request( 'adults', 1 );
-$children       = hb_get_request( 'max_child', 0 );
-$room_qty       = hb_get_request( 'room_qty', 1 );
+$adults         = max( 1, absint( hb_get_request( 'adults', 1 ) ) );
+$children       = absint( hb_get_request( 'max_child', 0 ) );
+$room_qty       = max( 1, absint( hb_get_request( 'room_qty', 1 ) ) );
 
 $room = WPHB_Room::instance(
 	get_the_ID(),

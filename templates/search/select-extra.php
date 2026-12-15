@@ -6,7 +6,7 @@
  *
  * @author  ThimPress, leehld
  * @package WP-Hotel-Booking/Templates
- * @version 1.9.5
+ * @version 2.3.8
  */
 
 /**
@@ -14,8 +14,9 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-$cart_id = hb_get_request( 'cart_id' );
-$room_id = hb_get_request( 'room_id' );
+$cart_id_raw = hb_get_request( 'cart_id', '' );
+$cart_id     = is_scalar( $cart_id_raw ) ? sanitize_key( (string) $cart_id_raw ) : '';
+$room_id     = absint( hb_get_request( 'room_id', 0 ) );
 
 $extra_product = HB_Room_Extra::instance( $room_id );
 $room_extra    = $extra_product->get_extra();

@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking search room form shortcode.
  *
- * @version       1.9.7
+ * @version       2.3.8
  * @author        ThimPress
  * @package       WP_Hotel_Booking/Classes/Shortcode
  * @category      Classes
@@ -28,18 +28,22 @@ class WPHB_Shortcode_Hotel_Booking extends WPHB_Shortcodes {
 		}
 
 		$start_date = hb_get_request( 'hb_check_in_date' );
-		if ( $start_date ) {
-			$start_date = date( 'm/d/Y', $start_date );
+		if ( $start_date && is_numeric( $start_date ) ) {
+			$start_date = date( 'm/d/Y', (int) $start_date );
+		} else {
+			$start_date = '';
 		}
 
 		$end_date = hb_get_request( 'hb_check_out_date' );
-		if ( $end_date ) {
-			$end_date = date( 'm/d/Y', $end_date );
+		if ( $end_date && is_numeric( $end_date ) ) {
+			$end_date = date( 'm/d/Y', (int) $end_date );
+		} else {
+			$end_date = '';
 		}
-		$adults    = hb_get_request( 'adults', 1 );
-		$max_child = hb_get_request( 'max_child', 0 );
-		$paged     = hb_get_request( 'paged', 1 );
-		$room_qty  = hb_get_request( 'room_qty', 1 );
+		$adults    = max( 1, absint( hb_get_request( 'adults', 1 ) ) );
+		$max_child = absint( hb_get_request( 'max_child', 0 ) );
+		$paged     = max( 1, absint( hb_get_request( 'paged', 1 ) ) );
+		$room_qty  = max( 1, absint( hb_get_request( 'room_qty', 1 ) ) );
 
 		$atts = wp_parse_args(
 			$atts,

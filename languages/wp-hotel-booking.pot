@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the WP Hotel Booking plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Hotel Booking 2.3.7.3\n"
+"Project-Id-Version: WP Hotel Booking 2.3.8-beta1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-hotel-booking\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T08:42:54+00:00\n"
+"POT-Creation-Date: 2026-12-15T03:03:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-hotel-booking\n"
@@ -285,7 +285,7 @@ msgstr ""
 #: includes/plugins/wp-hotel-booking-extra/inc/class-wphb-extra-post-type.php:117
 #: templates/cart/cart.php:58
 #: templates/emails/booking-details.php:25
-#: templates/search/v2/search-filter/price.php:15
+#: templates/search/v2/search-filter/price.php:17
 msgid "Price"
 msgstr ""
 
@@ -308,8 +308,8 @@ msgstr ""
 #: includes/plugins/wp-hotel-booking-extra/inc/admin/views/extra.php:109
 #: includes/plugins/wp-hotel-booking-extra/templates/loop/extra-search-room.php:74
 #: includes/plugins/wp-hotel-booking-extra/templates/loop/extra-single-search-room.php:67
-#: templates/search/select-extra.php:55
-#: templates/search/v2/select-extra-v2.php:56
+#: templates/search/select-extra.php:56
+#: templates/search/v2/select-extra-v2.php:57
 #: templates/single-room/search/extra-check-dates-room.php:62
 msgid "Package"
 msgstr ""
@@ -657,7 +657,7 @@ msgstr ""
 #: includes/class-wphb-post-types.php:654
 #: includes/elementor/widgets/global/search-room.php:73
 #: includes/elementor/widgets/global/search-room.php:746
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:233
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:235
 msgid "Rooms"
 msgstr ""
 
@@ -735,12 +735,12 @@ msgstr ""
 #: includes/elementor/widgets/global/check-avaibility.php:495
 #: includes/elementor/widgets/global/search-room.php:71
 #: includes/elementor/widgets/global/search-room.php:610
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:222
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:224
 #: templates/checkout/thank-you.php:67
 #: templates/search/search-form.php:64
 #: templates/search/search-form.php:72
-#: templates/search/v2/search-form-v2.php:65
-#: templates/search/v2/search-form-v2.php:73
+#: templates/search/v2/search-form-v2.php:67
+#: templates/search/v2/search-form-v2.php:75
 #: templates/single-room/booking-form.php:99
 msgid "Adults"
 msgstr ""
@@ -750,12 +750,12 @@ msgstr ""
 #: includes/elementor/widgets/global/check-avaibility.php:509
 #: includes/elementor/widgets/global/search-room.php:72
 #: includes/elementor/widgets/global/search-room.php:679
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:227
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:229
 #: templates/checkout/thank-you.php:68
 #: templates/search/search-form.php:83
 #: templates/search/search-form.php:91
-#: templates/search/v2/search-form-v2.php:84
-#: templates/search/v2/search-form-v2.php:92
+#: templates/search/v2/search-form-v2.php:86
+#: templates/search/v2/search-form-v2.php:94
 #: templates/single-room/booking-form.php:107
 #: templates/single-room/booking-form.php:110
 #: templates/single-room/search/check-dates-available.php:51
@@ -2468,7 +2468,7 @@ msgid "Search Room"
 msgstr ""
 
 #: includes/class-wphb-post-types.php:661
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:90
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:92
 msgid "No room found"
 msgstr ""
 
@@ -2936,8 +2936,8 @@ msgstr ""
 #: includes/elementor/widgets/global/check-avaibility.php:50
 #: templates/search/search-form.php:37
 #: templates/search/search-form.php:106
-#: templates/search/v2/search-form-v2.php:41
-#: templates/search/v2/search-form-v2.php:127
+#: templates/search/v2/search-form-v2.php:43
+#: templates/search/v2/search-form-v2.php:129
 msgid "Check Availability"
 msgstr ""
 
@@ -3092,11 +3092,11 @@ msgstr ""
 #: includes/elementor/widgets/global/check-avaibility.php:474
 #: includes/elementor/widgets/global/check-avaibility.php:476
 #: includes/elementor/widgets/global/search-room.php:558
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:219
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:221
 #: templates/search/search-form.php:44
 #: templates/search/search-form.php:48
-#: templates/search/v2/search-form-v2.php:45
-#: templates/search/v2/search-form-v2.php:49
+#: templates/search/v2/search-form-v2.php:47
+#: templates/search/v2/search-form-v2.php:51
 #: templates/single-room/booking-form.php:86
 #: templates/single-room/booking-form.php:88
 #: templates/single-room/search/check-dates-available.php:32
@@ -3107,11 +3107,11 @@ msgstr ""
 #: includes/elementor/widgets/global/check-avaibility.php:483
 #: includes/elementor/widgets/global/check-avaibility.php:485
 #: includes/elementor/widgets/global/search-room.php:559
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:220
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:222
 #: templates/search/search-form.php:54
 #: templates/search/search-form.php:58
-#: templates/search/v2/search-form-v2.php:55
-#: templates/search/v2/search-form-v2.php:59
+#: templates/search/v2/search-form-v2.php:57
+#: templates/search/v2/search-form-v2.php:61
 #: templates/single-room/booking-form.php:93
 #: templates/single-room/booking-form.php:95
 #: templates/single-room/search/check-dates-available.php:38
@@ -3121,8 +3121,8 @@ msgstr ""
 
 #: includes/elementor/widgets/global/check-avaibility.php:520
 #: includes/elementor/widgets/global/check-avaibility.php:523
-#: templates/search/v2/search-form-v2.php:101
-#: templates/search/v2/search-form-v2.php:109
+#: templates/search/v2/search-form-v2.php:103
+#: templates/search/v2/search-form-v2.php:111
 msgid "Number of rooms"
 msgstr ""
 
@@ -3294,7 +3294,7 @@ msgstr ""
 #: includes/elementor/widgets/global/filter-room.php:278
 #: includes/elementor/widgets/global/filter-room.php:992
 #: includes/elementor/widgets/global/filter-room.php:1002
-#: templates/search/v2/search-filter-v2.php:42
+#: templates/search/v2/search-filter-v2.php:45
 msgid "Filter"
 msgstr ""
 
@@ -3459,7 +3459,7 @@ msgid "Selected Number"
 msgstr ""
 
 #: includes/elementor/widgets/global/filter-room.php:972
-#: templates/search/v2/search-filter-v2.php:47
+#: templates/search/v2/search-filter-v2.php:50
 msgid "Reset"
 msgstr ""
 
@@ -4459,7 +4459,7 @@ msgstr ""
 msgid "Enter Url"
 msgstr ""
 
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:199
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:201
 #: templates/pagination.php:36
 #: templates/search/results.php:43
 #: templates/search/v2/pagination-v2.php:38
@@ -4468,15 +4468,15 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:200
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:202
 #: templates/pagination.php:37
 #: templates/search/results.php:44
 #: templates/search/v2/pagination-v2.php:39
 msgid "Next"
 msgstr ""
 
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:212
-#: includes/TemplateHooks/ArchiveRoomTemplate.php:237
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:214
+#: includes/TemplateHooks/ArchiveRoomTemplate.php:239
 msgid "Check availability"
 msgstr ""
 
@@ -6912,24 +6912,24 @@ msgstr ""
 msgid "Search again!"
 msgstr ""
 
-#: templates/search/select-extra.php:68
-#: templates/search/select-extra.php:77
-#: templates/search/v2/select-extra-v2.php:75
-#: templates/search/v2/select-extra-v2.php:84
+#: templates/search/select-extra.php:69
+#: templates/search/select-extra.php:78
+#: templates/search/v2/select-extra-v2.php:76
+#: templates/search/v2/select-extra-v2.php:85
 msgid "Back to search"
 msgstr ""
 
-#: templates/search/select-extra.php:70
-#: templates/search/v2/select-extra-v2.php:77
+#: templates/search/select-extra.php:71
+#: templates/search/v2/select-extra-v2.php:78
 msgid "Next step"
 msgstr ""
 
-#: templates/search/select-extra.php:74
-#: templates/search/v2/select-extra-v2.php:81
+#: templates/search/select-extra.php:75
+#: templates/search/v2/select-extra-v2.php:82
 msgid "There is no extra option of this room"
 msgstr ""
 
-#: templates/search/v2/search-filter-v2.php:29
+#: templates/search/v2/search-filter-v2.php:32
 msgid "Filter By"
 msgstr ""
 

@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking template functions.
  *
- * @version       1.9.7.4
+ * @version       2.3.8
  * @author        ThimPress
  * @package       WP_Hotel_Booking/Functions
  * @category      Functions
@@ -615,7 +615,7 @@ if ( ! function_exists( 'hb_setup_shortcode_page_content' ) ) {
 		}
 
 		if ( hb_get_page_id( 'rooms' ) == $page_id ) {
-			$current_content = get_post( $page_id )->post_content;
+			$current_content = $post->post_content;
 			if ( strpos( $current_content, '[hotel_booking_rooms' ) === false ) {
 				$content = '[' . apply_filters( 'hotel_booking_rooms_shortcode_tag', 'hotel_booking_rooms' ) . ']';
 			}
@@ -628,13 +628,13 @@ if ( ! function_exists( 'hb_setup_shortcode_page_content' ) ) {
 		} elseif ( hb_get_page_id( 'account' ) == $page_id ) {
 			$content = '[' . apply_filters( 'hotel_booking_account_shortcode_tag', 'hotel_booking_account' ) . ']';
 		} elseif ( hb_get_page_id( 'thankyou' ) == $page_id ) {
-			$current_content = get_post( $page_id )->post_content;
+			$current_content = $post->post_content;
 			if ( strpos( $current_content, '[hotel_booking_thankyou]' ) === false ) {
 				$content = '[' . apply_filters( 'hotel_booking_thankyou_shortcode_tag', 'hotel_booking_thankyou' ) . ']';
 			}
 		}
 
-		return do_shortcode( $content );
+		return $content;
 	}
 }
 if ( ! function_exists( 'hotel_display_pricing_plans' ) ) {
