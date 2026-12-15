@@ -119,7 +119,7 @@ class WPHB_Ajax {
 		}
 
 		$page_name = WPHB_Helpers::sanitize_params_submitted( $_POST['page_name'] );
-		$page_type = WPHB_Helpers::sanitize_params_submitted( $_POST['page_type'] );
+		$page_type = WPHB_Helpers::sanitize_params_submitted( $_POST['page_type'] ?? '' );
 
 		// Restrict the option name to known WPHB page settings to prevent arbitrary option overwrite.
 		$allowed_page_types = array(
@@ -127,6 +127,7 @@ class WPHB_Ajax {
 			'tp_hotel_booking_search_page_id',
 			'tp_hotel_booking_checkout_page_id',
 			'tp_hotel_booking_cart_page_id',
+			'tp_hotel_booking_go_page_after_booking',
 			'tp_hotel_booking_account_page_id',
 			'tp_hotel_booking_terms_page_id',
 			'tp_hotel_booking_thankyou_page_id',
@@ -489,11 +490,15 @@ class WPHB_Ajax {
 				}
 			}
 
+			$pageRedirect = WPHB_Settings::instance()->getPageRedirect();
+			if ( empty( $pageRedirect ) ) {
+				throw new Exception( __( 'Cart page is not set. Please configure Cart Page in Hotel Booking Settings.', 'wp-hotel-booking' ) );
+			}
+
 			$cart_item_id = WP_Hotel_Booking::instance()->cart->add_to_cart( $room_id, $params, $qty );
 			if ( ! is_wp_error( $cart_item_id ) ) {
-				$cart_item    = WP_Hotel_Booking::instance()->cart->get_cart_item( $cart_item_id );
-				$room         = $cart_item->product_data;
-				$pageRedirect = WPHB_Settings::instance()->getPageRedirect();
+				$cart_item = WP_Hotel_Booking::instance()->cart->get_cart_item( $cart_item_id );
+				$room      = $cart_item->product_data;
 
 				if ( ! empty( $hb_optional_quantity_selected ) && ! empty( $hb_optional_quantity ) && $cart_item ) {
 					$extra_cart = HB_Extra_Cart::instance();

@@ -133,6 +133,13 @@ Yes. Both **WPML for WP Hotel Booking** (for multilingual websites) and **Statis
 
 == Changelog ==
 
+= 2.3.8 (2026-12-15) =
+* Security: Enhance input sanitization, output escaping, and room access validation.
+* Fixed: Prevent double booking when an order contains multiple items for the same room.
+* Fixed: Price separator formatting consistency between PHP and JavaScript.
+* Fixed: Page creation and script loading issues in the Setup Wizard.
+* Fixed: Show a clear error message in the booking form when the Cart page is not configured.
+
 = 2.3.7 (2026-12-02) =
 * Fixed: Security prevent stored XSS in Room Elementor widgets
 * Tweak: Update WP Hotel Booking and Rooms admin menu icons.

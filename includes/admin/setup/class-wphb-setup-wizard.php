@@ -140,10 +140,10 @@ class WPHB_Setup_Wizard {
 		wp_enqueue_style( 'wp-admin-setup-wizard-style', WPHB_PLUGIN_URL . '/assets/css/admin/admin-setup.css' );
 		wp_enqueue_style( 'wp-admin-setup-wizard-select2', WPHB_PLUGIN_URL . '/assets/css/libraries.css' );
 
-		wp_enqueue_script( 'wphb-utils', WPHB_PLUGIN_URL . '/assets/js/utils/jquery.plugins.js ' );
-		wp_enqueue_script( 'wphb-dropdown-pages', WPHB_PLUGIN_URL . '/assets/js/admin/dropdown-pages.js ' );
-		wp_enqueue_script( 'wp-admin-setup-wizard-select2', WPHB_PLUGIN_URL . '/assets/js/select2.min.js ' );
-		wp_enqueue_script( 'wp-admin-setup-wizard-script', WPHB_PLUGIN_URL . '/assets/js/admin/admin.setup-wizard.js ', $dependencies, $v_rand );
+		wp_enqueue_script( 'wphb-utils', WPHB_PLUGIN_URL . '/assets/js/utils/jquery.plugins.js' );
+		wp_enqueue_script( 'wphb-dropdown-pages', WPHB_PLUGIN_URL . '/assets/js/admin/dropdown-pages.js' );
+		wp_enqueue_script( 'wp-admin-setup-wizard-select2', WPHB_PLUGIN_URL . '/assets/js/select2.min.js' );
+		wp_enqueue_script( 'wp-admin-setup-wizard-script', WPHB_PLUGIN_URL . '/assets/js/admin/admin.setup-wizard.js', $dependencies, $v_rand );
 
 		hb_get_template( 'setup/header.php' );
 		hb_get_template( 'setup/content.php', array( 'steps' => $this->get_steps() ) );

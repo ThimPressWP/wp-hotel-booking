@@ -63,10 +63,10 @@
 			}
 			$button.prop( 'disabled', true );
 
-            // Get name of select
-            $parent = $button.closest( '.hb-form-field' );
+            // Prefer data-id on Create new button (used in Setup Wizard where select name is settings[pages][...])
+            const $parent = $button.closest( '.hb-form-field' );
             const $el_select = $parent.find( 'select' ).first();
-            const $page_name = $el_select.attr( 'name' );
+            const $page_name = $parent.find( '.button-quick-add-page' ).attr( 'data-id' ) || $el_select.attr( 'name' );
 
 			$.ajax( {
 				url: hotel_settings.ajax,

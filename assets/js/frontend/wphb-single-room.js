@@ -625,7 +625,7 @@ const wphbRoomAddToCart = ( formAddToCart ) => {
 		.then( ( res ) => {
 			const { status, message, data } = res;
 			if ( status === 'error' ) {
-				showErrors( message );
+				showErrors( message || 'An error occurred. Please try again.' );
 				elBtnSubmit?.removeAttribute( 'disabled' );
 				return;
 			}

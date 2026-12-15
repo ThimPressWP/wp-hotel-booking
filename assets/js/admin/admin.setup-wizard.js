@@ -32,7 +32,7 @@
 			} ),
 			success( res ) {
                 res = JSON.parse( res);
-                $('.wphb-setup-detail').replaceWith(res.data);
+                $('.wphb-setup-detail').html(res.data);
                 $('td.hb-form-field-select_page').DropdownPages();
 				blockContent( false );
 			},
