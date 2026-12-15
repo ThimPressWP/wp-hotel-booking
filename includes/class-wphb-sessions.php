@@ -105,6 +105,30 @@ if ( ! class_exists( 'WPHB_Sessions' ) ) {
 		}
 
 		/**
+		 * Retrieve session ID for transient cleanup only, falling back to the
+		 * session cookie when PHP sessions are skipped (e.g. REST / Store API).
+		 * Never used for authentication, reading, or creating new transients.
+		 *
+		 * @return string
+		 */
+		protected function get_cleanup_session_id() {
+			$session_id = session_id();
+			if ( ! empty( $session_id ) ) {
+				return $session_id;
+			}
+
+			$session_name = session_name();
+			if ( isset( $_COOKIE[ $session_name ] ) && is_string( $_COOKIE[ $session_name ] ) ) {
+				$cookie_sid = wp_unslash( $_COOKIE[ $session_name ] );
+				if ( preg_match( '/^[a-zA-Z0-9,-]{16,128}$/', $cookie_sid ) ) {
+					return $cookie_sid;
+				}
+			}
+
+			return '';
+		}
+
+		/**
 		 * @return array|mixed
 		 */
 		public function load() {
@@ -160,8 +184,8 @@ if ( ! class_exists( 'WPHB_Sessions' ) ) {
 				}
 			}
 
-			// Only delete transient if session ID exists
-			$session_id = session_id();
+			// Delete transient using active session ID or session cookie (when sessions are skipped for REST/Store API)
+			$session_id = $this->get_cleanup_session_id();
 			if ( ! empty( $session_id ) ) {
 				$transient_prefix = $this->prefix . '_' . $session_id;
 				if ( get_transient( $transient_prefix ) ) {
@@ -202,8 +226,8 @@ if ( ! class_exists( 'WPHB_Sessions' ) ) {
 			// save cookie
 			if ( $this->remember ) {
 				// set transient for special case when cookie and session was removed after adding
-				// Only set transient if session ID exists (sessions may be skipped for REST/CLI)
-				$session_id = session_id();
+				// Only write transient with an active PHP session ID; allow cleanup fallback when clearing
+				$session_id = empty( $this->session ) ? $this->get_cleanup_session_id() : session_id();
 				if ( ! empty( $session_id ) ) {
 					$transient_prefix = $this->prefix . '_' . $session_id;
 					if ( empty( $this->session ) ) {
