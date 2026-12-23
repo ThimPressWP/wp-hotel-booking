@@ -5,7 +5,7 @@ Tags: hotel booking, reservation, booking system, room management, accommodation
 Tested up to: 7.2
 Requires at least: 6.4
 Requires PHP: 7.4
-Stable tag: 2.3.7
+Stable tag: 2.3.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,12 +133,14 @@ Yes. Both **WPML for WP Hotel Booking** (for multilingual websites) and **Statis
 
 == Changelog ==
 
-= 2.3.8 (2026-12-15) =
-* Security: Enhance input sanitization, output escaping, and room access validation.
-* Fixed: Prevent double booking when an order contains multiple items for the same room.
-* Fixed: Price separator formatting consistency between PHP and JavaScript.
-* Fixed: Page creation and script loading issues in the Setup Wizard.
-* Fixed: Show a clear error message in the booking form when the Cart page is not configured.
+= 2.3.8 (2026-12-23) =
+* Fix: security.
+* Fix: Prevent double booking when an order or cart has multiple items for the same room or overlapping dates.
+* Fix: Enforce room guest capacity (adults and children) when adding to cart and at checkout.
+* Fix: Clear leftover cart session data when PHP sessions are skipped.
+* Fix: Price separator formatting consistency between PHP and JavaScript.
+* Fix: Page creation and script loading issues in the Setup Wizard.
+* Fix: Show a clear error message in the booking form when the Cart page is not configured.
 
 = 2.3.7 (2026-12-02) =
 * Fixed: Security prevent stored XSS in Room Elementor widgets

@@ -2,20 +2,20 @@
 # This file is distributed under the same license as the WP Hotel Booking plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Hotel Booking 2.3.8-beta1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-hotel-booking\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T10:17:50+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-23T08:55:21+00:00\n"
+"Project-Id-Version: WP Hotel Booking 2.3.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-hotel-booking\n"
 "X-Domain: wp-hotel-booking\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wp-hotel-booking.php
+#: wp-hotel-booking.php:3
 #: includes/admin/class-wphb-admin-menu.php:64
 #: includes/admin/class-wphb-admin-menu.php:65
 #: includes/admin/class-wphb-admin-settings.php:528
@@ -24,22 +24,22 @@ msgid "WP Hotel Booking"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: wp-hotel-booking.php
+#: wp-hotel-booking.php:4
 msgid "http://thimpress.com/"
 msgstr ""
 
 #. Description of the plugin
-#: wp-hotel-booking.php
+#: wp-hotel-booking.php:5
 msgid "Full of professional features for a booking room system"
 msgstr ""
 
 #. Author of the plugin
-#: wp-hotel-booking.php
+#: wp-hotel-booking.php:6
 msgid "ThimPress"
 msgstr ""
 
 #. Author URI of the plugin
-#: wp-hotel-booking.php
+#: wp-hotel-booking.php:8
 msgid "http://thimpress.com"
 msgstr ""
 
@@ -1986,7 +1986,7 @@ msgid "Room quantity is invalid."
 msgstr ""
 
 #: includes/class-wphb-ajax.php:96
-#: includes/class-wphb-ajax.php:781
+#: includes/class-wphb-ajax.php:791
 msgid "Request not valid"
 msgstr ""
 
@@ -2057,62 +2057,69 @@ msgid "Room ID is not exists."
 msgstr ""
 
 #: includes/class-wphb-ajax.php:460
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:454
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:518
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:478
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:542
 msgid "The number of rooms must be at least 1."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:495
+#: includes/class-wphb-ajax.php:497
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:242
+#: includes/wphb-core-functions.php:96
+#: includes/wphb-core-functions.php:130
+msgid "This room is not available."
+msgstr ""
+
+#: includes/class-wphb-ajax.php:505
 msgid "Cart page is not set. Please configure Cart Page in Hotel Booking Settings."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:521
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:235
+#: includes/class-wphb-ajax.php:531
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:259
 msgid "Added successfully."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:544
+#: includes/class-wphb-ajax.php:554
 #: includes/plugins/wp-hotel-booking-extra/inc/class-wphb-extra-cart.php:292
 msgid "Cart item is not exists."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:631
+#: includes/class-wphb-ajax.php:641
 msgid "Room not found."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:640
+#: includes/class-wphb-ajax.php:650
 msgid "Please select check in date and checkout date."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:705
+#: includes/class-wphb-ajax.php:715
 msgid "Edit order item"
 msgstr ""
 
-#: includes/class-wphb-ajax.php:777
+#: includes/class-wphb-ajax.php:787
 msgid "Something when wrong!"
 msgstr ""
 
-#: includes/class-wphb-ajax.php:786
+#: includes/class-wphb-ajax.php:796
 msgid "nonce is invalid"
 msgstr ""
 
-#: includes/class-wphb-ajax.php:791
+#: includes/class-wphb-ajax.php:801
 msgid "Date check-in or date check-out is invalid"
 msgstr ""
 
-#: includes/class-wphb-ajax.php:805
+#: includes/class-wphb-ajax.php:815
 msgid "Id room is invalid"
 msgstr ""
 
-#: includes/class-wphb-ajax.php:810
+#: includes/class-wphb-ajax.php:820
 msgid "Can not add item with zero quantity."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:1021
+#: includes/class-wphb-ajax.php:1031
 msgid "Room is not exists."
 msgstr ""
 
-#: includes/class-wphb-ajax.php:1031
+#: includes/class-wphb-ajax.php:1041
 msgid "Date is not exists."
 msgstr ""
 
@@ -2121,38 +2128,38 @@ msgstr ""
 msgid "Sorry, your session has expired. <a href=\"%s\">Return to homepage</a>"
 msgstr ""
 
-#: includes/class-wphb-checkout.php:107
-#: includes/class-wphb-checkout.php:112
+#: includes/class-wphb-checkout.php:116
+#: includes/class-wphb-checkout.php:121
 #, php-format
 msgid "Sorry, \"%s\" is no longer available for the selected dates. Please update your cart."
 msgstr ""
 
-#: includes/class-wphb-checkout.php:109
+#: includes/class-wphb-checkout.php:118
 #, php-format
 msgid "Sorry, only %1$d room(s) available for \"%2$s\" on the selected dates, but your cart has %3$d."
 msgstr ""
 
-#: includes/class-wphb-checkout.php:126
+#: includes/class-wphb-checkout.php:135
 msgid "Coupon code is invalid or has expired."
 msgstr ""
 
-#: includes/class-wphb-checkout.php:131
+#: includes/class-wphb-checkout.php:140
 msgid "Coupon is no longer valid. Please check your order details."
 msgstr ""
 
-#: includes/class-wphb-checkout.php:236
+#: includes/class-wphb-checkout.php:245
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
-#: includes/class-wphb-checkout.php:240
+#: includes/class-wphb-checkout.php:249
 msgid "You have to Login to process checkout."
 msgstr ""
 
-#: includes/class-wphb-checkout.php:247
+#: includes/class-wphb-checkout.php:256
 msgid "The payment method is not available"
 msgstr ""
 
-#: includes/class-wphb-checkout.php:287
+#: includes/class-wphb-checkout.php:296
 msgid "can not create booking"
 msgstr ""
 
@@ -2169,6 +2176,7 @@ msgid "The rating is invalid."
 msgstr ""
 
 #: includes/class-wphb-comments.php:124
+#: includes/class-wphb-comments.php:165
 msgid "The review content is required."
 msgstr ""
 
@@ -2192,68 +2200,72 @@ msgstr ""
 msgid "You have already reviewed this room."
 msgstr ""
 
-#: includes/class-wphb-comments.php:180
+#: includes/class-wphb-comments.php:192
 msgid "Could not create review."
 msgstr ""
 
-#: includes/class-wphb-comments.php:264
+#: includes/class-wphb-comments.php:277
 msgid "Submit review successfully."
 msgstr ""
 
-#: includes/class-wphb-comments.php:338
+#: includes/class-wphb-comments.php:278
+msgid "Submit review successfully. Your review is awaiting moderation."
+msgstr ""
+
+#: includes/class-wphb-comments.php:355
 msgid "Write a review"
 msgstr ""
 
-#: includes/class-wphb-comments.php:348
+#: includes/class-wphb-comments.php:365
 msgid "Rate your experience *"
 msgstr ""
 
-#: includes/class-wphb-comments.php:367
+#: includes/class-wphb-comments.php:384
 msgid "Leave a review *"
 msgstr ""
 
-#: includes/class-wphb-comments.php:372
+#: includes/class-wphb-comments.php:389
 msgid "Give your review a title *"
 msgstr ""
 
-#: includes/class-wphb-comments.php:381
+#: includes/class-wphb-comments.php:398
 #, php-format
 msgid "Uploads up to %s image"
 msgid_plural "Upload up to %s images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-wphb-comments.php:389
+#: includes/class-wphb-comments.php:406
 msgid "Upload"
 msgstr ""
 
-#: includes/class-wphb-comments.php:399
+#: includes/class-wphb-comments.php:416
 msgid "Send"
 msgstr ""
 
-#: includes/class-wphb-comments.php:485
+#: includes/class-wphb-comments.php:502
 msgid "Images"
 msgstr ""
 
-#: includes/class-wphb-comments.php:563
+#: includes/class-wphb-comments.php:580
 msgid "Add Images"
 msgstr ""
 
-#: includes/class-wphb-comments.php:569
+#: includes/class-wphb-comments.php:586
 #, php-format
 msgid "You can upload maximum %1$s images. The maximum file size is %2$s KB."
 msgstr ""
 
-#: includes/class-wphb-comments.php:683
+#: includes/class-wphb-comments.php:700
 #: templates/single-room-reviews.php:243
 msgid "Reviews"
 msgstr ""
 
-#: includes/class-wphb-comments.php:691
+#: includes/class-wphb-comments.php:708
 msgid "Rating Room"
 msgstr ""
 
-#: includes/class-wphb-comments.php:703
+#: includes/class-wphb-comments.php:720
 #: includes/class-wphb-post-types.php:490
 #: includes/elementor/widgets/loop-item/loop-room-rating.php:138
 #: templates/loop/rating.php:27
@@ -2262,7 +2274,7 @@ msgstr ""
 msgid "Rated %d out of 5"
 msgstr ""
 
-#: includes/class-wphb-comments.php:710
+#: includes/class-wphb-comments.php:727
 msgid "No rating"
 msgstr ""
 
@@ -4356,31 +4368,36 @@ msgstr ""
 msgid "Error: Can not select zero room !."
 msgstr ""
 
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:264
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:244
+#, php-format
+msgid "You can only book up to %d rooms"
+msgstr ""
+
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:288
 msgid "Add extra to cart"
 msgstr ""
 
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:278
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:302
 msgid "Warning: Room selected. Please View Cart to change order!."
 msgstr ""
 
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:315
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:339
 msgid "Error: Cart ID is invalid."
 msgstr ""
 
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:362
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:437
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:509
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:386
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:461
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:533
 msgid "roomId is required"
 msgstr ""
 
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:365
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:440
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:512
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:389
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:464
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:536
 msgid "roomId is invalid"
 msgstr ""
 
-#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:536
+#: includes/rest-api/v1/frontend/class-wphb-rooms-controller.php:560
 #, php-format
 msgid "The maximum number of rooms you can book is %s"
 msgstr ""
@@ -4396,15 +4413,18 @@ msgid "Check in date and check out date is required."
 msgstr ""
 
 #: includes/room/class-wphb-booking-room.php:234
+#: includes/wphb-core-functions.php:355
 msgid "Adult quantity is required."
 msgstr ""
 
 #: includes/room/class-wphb-booking-room.php:244
+#: includes/wphb-core-functions.php:369
 #, php-format
 msgid "The maximum number of adults allowed per room is %s"
 msgstr ""
 
 #: includes/room/class-wphb-booking-room.php:247
+#: includes/wphb-core-functions.php:376
 #, php-format
 msgid "The maximum number of children allowed per room is %s"
 msgstr ""
@@ -4432,7 +4452,7 @@ msgid "Child: "
 msgstr ""
 
 #: includes/TemplateHooks/Admin/AdminExternalLinkIconSetting.php:34
-#: assets/js/admin/admin.hotel-booking.js:1055
+#: assets/js/admin/admin.hotel-booking.js:1102
 #: assets/js/admin/room-review/images.js:16
 msgid "Select Images"
 msgstr ""
@@ -4575,15 +4595,14 @@ msgstr ""
 msgid "Request is invalid!"
 msgstr ""
 
-#: includes/wphb-core-functions.php:96
-#: includes/wphb-core-functions.php:130
-msgid "This room is not available."
-msgstr ""
-
 #. translators: %s: plugin version number
 #: includes/wphb-core-functions.php:295
 #, php-format
 msgid "<strong>WP Hotel Booking</strong> plugin version %s is an upgrade of <strong>TP Hotel Booking</strong> plugin. Please deactivate and delete <strong>TP Hotel Booking/TP Hotel Booking add-ons</strong> and replace by <strong>WP Hotel Booking/WP Hotel Booking add-ons</strong>."
+msgstr ""
+
+#: includes/wphb-core-functions.php:359
+msgid "Child quantity is invalid."
 msgstr ""
 
 #: includes/wphb-functions.php:300
@@ -7169,21 +7188,21 @@ msgstr ""
 msgid "--- Quantity ---"
 msgstr ""
 
-#: wp-hotel-booking.php:644
+#: wp-hotel-booking.php:665
 #, php-format
 msgid "The image number is greater than %s"
 msgstr ""
 
-#: wp-hotel-booking.php:645
+#: wp-hotel-booking.php:666
 msgid "The image file type is invalid"
 msgstr ""
 
-#: wp-hotel-booking.php:646
+#: wp-hotel-booking.php:667
 #, php-format
 msgid "The maximum file size is %s KB"
 msgstr ""
 
-#: assets/js/admin/admin.hotel-booking.js:1056
+#: assets/js/admin/admin.hotel-booking.js:1103
 msgid "Use this image"
 msgstr ""
 
