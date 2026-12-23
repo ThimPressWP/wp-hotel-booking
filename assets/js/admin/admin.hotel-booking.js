@@ -196,6 +196,45 @@
         });
 
         /* full calendar */
+        function sanitize_fullcalendar_events(events) {
+            if (!Array.isArray(events)) {
+                return [];
+            }
+            var safeColorRe = /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/;
+            var safeClassRe = /^[a-zA-Z0-9_-]+$/;
+            var colorKeys = ['color', 'backgroundColor', 'borderColor', 'textColor'];
+
+            return events.map(function (ev) {
+                if (!ev || typeof ev !== 'object') {
+                    return null;
+                }
+                var clean = $.extend({}, ev);
+                colorKeys.forEach(function (k) {
+                    if (typeof clean[k] === 'string') {
+                        if (!safeColorRe.test(clean[k].trim())) {
+                            delete clean[k];
+                        } else {
+                            clean[k] = clean[k].trim();
+                        }
+                    } else if (typeof clean[k] !== 'undefined') {
+                        delete clean[k];
+                    }
+                });
+                if (typeof clean.className === 'string') {
+                    clean.className = clean.className.split(/\s+/).filter(function (c) {
+                        return safeClassRe.test(c);
+                    });
+                } else if (Array.isArray(clean.className)) {
+                    clean.className = clean.className.filter(function (c) {
+                        return typeof c === 'string' && safeClassRe.test(c);
+                    });
+                } else if (typeof clean.className !== 'undefined') {
+                    delete clean.className;
+                }
+                return clean;
+            }).filter(Boolean);
+        }
+
         function fullcalendar_init() {
             var hb_fullcalendar = $('.hotel-booking-fullcalendar');
 
@@ -204,22 +243,30 @@
                     _data_events = _fullcalendar.attr('data-events');
 
                 if (typeof _data_events === 'undefined') {
-                    _data_events = [];
+                    _data_events = '[]';
                 }
 
-                _fullcalendar.fullCalendar({
-                    header: {
-                        left: '',
-                        right: '',
-                    },
-                    ignoreTimezone: false,
-                    handleWindowResize: true,
-                    editable: false,
-                    defaultView: 'singleRowMonth',
-                    events: function (start, end, timezone, callback) {
-                        callback(JSON.parse(_data_events));
-                    }
-                });
+                (function (_raw) {
+                    _fullcalendar.fullCalendar({
+                        header: {
+                            left: '',
+                            right: '',
+                        },
+                        ignoreTimezone: false,
+                        handleWindowResize: true,
+                        editable: false,
+                        defaultView: 'singleRowMonth',
+                        events: function (start, end, timezone, callback) {
+                            var parsed = [];
+                            try {
+                                parsed = typeof _raw === 'string' ? JSON.parse(_raw) : _raw;
+                            } catch (err) {
+                                parsed = [];
+                            }
+                            callback(sanitize_fullcalendar_events(parsed));
+                        }
+                    });
+                })(_data_events);
             }
         }
 

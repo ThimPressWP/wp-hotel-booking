@@ -158,30 +158,42 @@ class WPHB_Comments {
 			return $this->error( esc_html__( 'You have already reviewed this room.', 'wp-hotel-booking' ), 400 );
 		}
 
-		$user       = get_userdata( $user_id );
-		$comment_id = wp_insert_comment(
-			array(
-				'comment_post_ID'      => $room_id,
-				'comment_author'       => $user->display_name,
-				'comment_author_email' => $user->user_email,
-				'comment_author_url'   => '',
-				'comment_content'      => sanitize_textarea_field( $params['content'] ),
-				'comment_type'         => 'comment',
-				'comment_parent'       => 0,
-				'user_id'              => $user_id,
-				'comment_author_IP'    => '',
-				'comment_agent'        => '',
-				'comment_date'         => date( 'Y-m-d H:i:s' ),
-				'comment_approved'     => 1,
-			)
+		$raw_content = is_scalar( $params['content'] ) ? (string) $params['content'] : '';
+		$content     = wp_kses( $raw_content, 'pre_comment_content' );
+
+		if ( '' === trim( $content ) ) {
+			return $this->error( esc_html__( 'The review content is required.', 'wp-hotel-booking' ), 400 );
+		}
+
+		$raw_title = is_scalar( $params['title'] ) ? (string) $params['title'] : '';
+		$title     = sanitize_text_field( wp_kses_no_null( $raw_title ) );
+
+		$user        = get_userdata( $user_id );
+		$commentdata = array(
+			'comment_post_ID'      => $room_id,
+			'comment_author'       => $user ? $user->display_name : '',
+			'comment_author_email' => $user ? $user->user_email : '',
+			'comment_author_url'   => '',
+			'comment_content'      => $content,
+			'comment_type'         => 'comment',
+			'comment_parent'       => 0,
+			'user_id'              => $user_id,
+			'comment_author_IP'    => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			'comment_agent'        => isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '',
 		);
+
+		$comment_id = wp_new_comment( wp_slash( $commentdata ), true );
+
+		if ( is_wp_error( $comment_id ) ) {
+			return $this->error( $comment_id->get_error_message(), 400 );
+		}
 
 		if ( ! $comment_id ) {
 			return $this->error( esc_html__( 'Could not create review.', 'wp-hotel-booking' ), 400 );
 		}
 
-		//Update comment meta
-		update_comment_meta( $comment_id, 'hb_room_review_title', sanitize_text_field( $params['title'] ) );
+		// Update comment meta
+		update_comment_meta( $comment_id, 'hb_room_review_title', $title );
 		if ( $rating ) {
 			update_comment_meta( $comment_id, 'rating', $rating );
 		}
@@ -260,8 +272,13 @@ class WPHB_Comments {
 		}
 		wp_update_comment_count( $room_id );
 
+		$comment_status = wp_get_comment_status( $comment_id );
+		$success_msg    = ( 'approved' === $comment_status )
+			? esc_html__( 'Submit review successfully.', 'wp-hotel-booking' )
+			: esc_html__( 'Submit review successfully. Your review is awaiting moderation.', 'wp-hotel-booking' );
+
 		return $this->success(
-			esc_html__( 'Submit review successfully.', 'wp-hotel-booking' ),
+			$success_msg,
 			array(
 				'comment_id'   => $comment_id,
 				'redirect_url' => '#comment-' . $comment_id,
@@ -642,7 +659,7 @@ class WPHB_Comments {
 		$comment = get_comment( $comment_id );
 		$postID  = absint( $comment->comment_post_ID );
 
-		if ( isset( $_POST['rating'] ) && 'hb_room' === get_post_type( $_POST['comment_post_ID'] ) ) {
+		if ( isset( $_POST['rating'], $_POST['comment_post_ID'] ) && 'hb_room' === get_post_type( absint( wp_unslash( $_POST['comment_post_ID'] ) ) ) ) {
 			$rating = absint( sanitize_text_field( $_POST['rating'] ) );
 			if ( $rating && $rating <= 5 && $rating > 0 ) {
 				// save comment rating

@@ -570,29 +570,50 @@ class WP_Hotel_Booking {
 
 		if ( is_admin() ) {
 			wp_enqueue_style( 'wp-admin-hotel-booking' );
-			wp_enqueue_style( 'wphb-admin-settings' );
-			wp_localize_script( 'wp-admin-hotel-booking', 'hotel_booking_i18n', hb_admin_i18n() );
-			wp_enqueue_script( 'wp-admin-hotel-booking' );
-			wp_enqueue_script( 'wp-admin-room-filter' );
-			wp_enqueue_script( 'wphb-admin-settings' );
-			wp_enqueue_script( 'backbone' );
-			wp_enqueue_style( 'wp-admin-single-room-v2' );
-			wp_enqueue_style( 'wp-admin-review-image' );
 
-			// report
-			wp_enqueue_script( 'jquery' );
-			wp_enqueue_script( 'jquery-ui-core' );
-			wp_enqueue_script( 'jquery-ui-autocomplete' );
+			$screen          = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			$wphb_post_types = array( 'hb_room', 'hb_booking', 'hb_coupon', 'hb_extra_room' );
+			$wphb_taxonomies = array( 'hb_room_type', 'hb_room_capacity' );
+			$screen_id       = $screen ? (string) $screen->id : '';
 
-			/* fullcalendar */
-			wp_enqueue_script( 'wp-hotel-booking-moment' );
-			wp_enqueue_style( 'wp-admin-hotel-booking-fullcalendar' );
-			wp_enqueue_script( 'wp-admin-hotel-booking-fullcalendar' );
+			if ( in_array( $screen_id, array( 'edit-comments', 'comment' ), true ) ) {
+				wp_enqueue_style( 'wp-admin-review-image' );
+			}
 
-			/* calendar v2 */
-			wp_enqueue_script( 'wp-admin-hotel-booking-calendar-v2' );
-			wp_enqueue_style( 'wp-admin-hotel-booking-calendar-v2' );
-			wp_enqueue_script( 'wp-admin-hotel-booking-v2' );
+			$is_wphb_screen = $screen && (
+				( in_array( $screen->base, array( 'post', 'edit' ), true ) && in_array( $screen->post_type, $wphb_post_types, true ) )
+				|| ( in_array( $screen->base, array( 'edit-tags', 'term' ), true ) && in_array( $screen->taxonomy, $wphb_taxonomies, true ) )
+				|| false !== strpos( $screen_id, 'tp_hotel_booking' )
+				|| false !== strpos( $screen_id, 'wphb-' )
+				|| false !== strpos( $screen_id, 'hotel-booking' )
+			);
+			$is_wphb_screen = apply_filters( 'wphb_is_admin_assets_screen', $is_wphb_screen, $screen );
+
+			if ( $is_wphb_screen ) {
+				wp_enqueue_style( 'wphb-admin-settings' );
+				wp_localize_script( 'wp-admin-hotel-booking', 'hotel_booking_i18n', hb_admin_i18n() );
+				wp_enqueue_script( 'wp-admin-hotel-booking' );
+				wp_enqueue_script( 'wp-admin-room-filter' );
+				wp_enqueue_script( 'wphb-admin-settings' );
+				wp_enqueue_script( 'backbone' );
+				wp_enqueue_style( 'wp-admin-single-room-v2' );
+				wp_enqueue_style( 'wp-admin-review-image' );
+
+				// report
+				wp_enqueue_script( 'jquery' );
+				wp_enqueue_script( 'jquery-ui-core' );
+				wp_enqueue_script( 'jquery-ui-autocomplete' );
+
+				/* fullcalendar */
+				wp_enqueue_script( 'wp-hotel-booking-moment' );
+				wp_enqueue_style( 'wp-admin-hotel-booking-fullcalendar' );
+				wp_enqueue_script( 'wp-admin-hotel-booking-fullcalendar' );
+
+				/* calendar v2 */
+				wp_enqueue_script( 'wp-admin-hotel-booking-calendar-v2' );
+				wp_enqueue_style( 'wp-admin-hotel-booking-calendar-v2' );
+				wp_enqueue_script( 'wp-admin-hotel-booking-v2' );
+			}
 
 		} else {
 			wp_enqueue_style( 'wphb-ui-slider' );
@@ -653,15 +674,12 @@ class WP_Hotel_Booking {
 			wp_enqueue_script( 'wp-hotel-booking-owl-carousel' );
 
 			// booking in single rooms
-			//wp_enqueue_style( 'wp-hotel-booking-magnific-popup-css' );
 			wp_enqueue_script( 'wphb-ui-slider' );
-			//wp_enqueue_script( 'wp-hotel-booking-magnific-popup-js' );
 		}
 		wp_enqueue_style( 'wp-hotel-booking-libaries-style' );
 
 		// select2
 		wp_enqueue_script( 'wp-admin-hotel-booking-select2' );
-		// wp_enqueue_script( 'colorpicker' );
 	}
 
 	/**
