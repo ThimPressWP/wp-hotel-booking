@@ -214,13 +214,37 @@ class WPHB_REST_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 				throw new Exception( esc_html__( 'Error: Room ID is not exists !.', 'wp-hotel-booking' ) );
 			}
 
-			if ( ! isset( $num_room ) ) {
+			if ( $num_room < 1 ) {
 				throw new Exception( esc_html__( 'Error: Can not select zero room !.', 'wp-hotel-booking' ) );
+			}
+
+			$capacity_validation = hb_validate_room_guest_capacity( $room_id, $adults, $child );
+			if ( is_wp_error( $capacity_validation ) ) {
+				throw new Exception( $capacity_validation->get_error_message() );
 			}
 
 			$args_room = apply_filters( 'hotel_booking_add_cart_params', $args_room );
 
-			$cart_item_id = WP_Hotel_Booking::instance()->cart->add_to_cart( $room_id, $args_room, $num_room );
+			$cart                 = WP_Hotel_Booking::instance()->cart;
+			$exclude_cart_item_id = $cart->generate_cart_id( $args_room );
+
+			$available_qty = hb_get_remaining_room_available(
+				$room_id,
+				$check_in_date,
+				$check_out_date,
+				array(),
+				$cart->cart_contents,
+				$exclude_cart_item_id
+			);
+			if ( is_wp_error( $available_qty ) ) {
+				throw new Exception( $available_qty->get_error_message() );
+			} elseif ( $available_qty <= 0 ) {
+				throw new Exception( __( 'This room is not available.', 'wp-hotel-booking' ) );
+			} elseif ( $num_room > $available_qty ) {
+				throw new Exception( sprintf( __( 'You can only book up to %d rooms', 'wp-hotel-booking' ), $available_qty ) );
+			}
+
+			$cart_item_id = $cart->add_to_cart( $room_id, $args_room, $num_room );
 
 			$cart_item_id = apply_filters( 'hotel_booking_cart_item_id', $cart_item_id, $args_room, $num_room );
 

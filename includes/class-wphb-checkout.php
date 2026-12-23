@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking checkout.
  *
- * @version       1.9.6
+ * @version       2.3.8
  * @author        ThimPress
  * @package       WP_Hotel_Booking/Classes
  * @category      Classes
@@ -78,7 +78,7 @@ class WPHB_Checkout {
 		$cart_contents = ( $cart && method_exists( $cart, 'get_cart_contents' ) ) ? $cart->get_cart_contents() : ( $cart->cart_contents ?? array() );
 		if ( ! empty( $cart_contents ) && function_exists( 'hotel_booking_get_room_available' ) ) {
 			$resuming_id = ( $booking && $this->is_booking_resumable( $booking, $customer_email ) ) ? (int) $booking_id : 0;
-			foreach ( $cart_contents as $cart_item ) {
+			foreach ( $cart_contents as $cart_item_id => $cart_item ) {
 				if ( ! empty( $cart_item->parent_id ) ) {
 					continue; // Skip extra packages
 				}
@@ -86,19 +86,28 @@ class WPHB_Checkout {
 				$quantity   = absint( $cart_item->quantity ?? 1 );
 				$check_in   = $cart_item->check_in_date ?? '';
 				$check_out  = $cart_item->check_out_date ?? '';
+				$adult_qty  = isset( $cart_item->adult_qty ) ? (int) $cart_item->adult_qty : 1;
+				$child_qty  = isset( $cart_item->child_qty ) ? (int) $cart_item->child_qty : 0;
 
 				if ( ! $product_id || ! $quantity || empty( $check_in ) || empty( $check_out ) ) {
 					continue; // Skip if basic dates/product are empty to prevent blocking checkout unexpectedly
 				}
 
-				$available_qty = hotel_booking_get_room_available(
-					$product_id,
-					array(
-						'check_in_date'  => $check_in,
-						'check_out_date' => $check_out,
-						'excerpt'        => $resuming_id ? array( $resuming_id ) : array( 0 ),
-					)
+				if ( function_exists( 'hb_validate_room_guest_capacity' ) ) {
+					$capacity_validation = hb_validate_room_guest_capacity( $product_id, $adult_qty, $child_qty );
+					if ( is_wp_error( $capacity_validation ) ) {
+						throw new Exception( $capacity_validation->get_error_message() );
+					}
+				}
+
+				$available_args = array(
+					'check_in_date'  => $check_in,
+					'check_out_date' => $check_out,
+					'excerpt'        => $resuming_id ? array( $resuming_id ) : array( 0 ),
 				);
+				$available_qty = function_exists( 'hb_get_remaining_room_available' )
+					? hb_get_remaining_room_available( $product_id, $check_in, $check_out, $available_args, $cart_contents, $cart_item_id )
+					: hotel_booking_get_room_available( $product_id, $available_args );
 
 				$room_title = get_the_title( $product_id );
 				if ( is_numeric( $available_qty ) ) {

@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking ajax.
  *
- * @version       1.9.6
+ * @version       2.3.8
  * @author        ThimPress
  * @package       WP_Hotel_Booking/Classes
  * @category      Classes
@@ -460,21 +460,11 @@ class WPHB_Ajax {
 				throw new Exception( __( 'The number of rooms must be at least 1.', 'wp-hotel-booking' ) );
 			}
 
-			$available_qty = hotel_booking_get_room_available(
-				$room_id,
-				array(
-					'check_in_date'  => $check_in_date,
-					'check_out_date' => $check_out_date,
-				)
-			);
-			if ( is_wp_error( $available_qty ) ) {
-				throw new Exception( $available_qty->get_error_message() );
-			} elseif ( $qty > $available_qty ) {
-				$message = sprintf( __( 'You can only book up to %d rooms' ), $available_qty );
-				throw new Exception( $message );
+			$capacity_validation = hb_validate_room_guest_capacity( $room_id, $adult_qty, $child_qty );
+			if ( is_wp_error( $capacity_validation ) ) {
+				throw new Exception( $capacity_validation->get_error_message() );
 			}
 
-			// Add to cart
 			$params = array(
 				'product_id'     => $room_id,
 				'check_in_date'  => $check_in_date,
@@ -490,12 +480,32 @@ class WPHB_Ajax {
 				}
 			}
 
+			$cart                 = WP_Hotel_Booking::instance()->cart;
+			$exclude_cart_item_id = $cart->generate_cart_id( $params );
+
+			$available_qty = hb_get_remaining_room_available(
+				$room_id,
+				$check_in_date,
+				$check_out_date,
+				array(),
+				$cart->cart_contents,
+				$exclude_cart_item_id
+			);
+			if ( is_wp_error( $available_qty ) ) {
+				throw new Exception( $available_qty->get_error_message() );
+			} elseif ( $available_qty <= 0 ) {
+				throw new Exception( __( 'This room is not available.', 'wp-hotel-booking' ) );
+			} elseif ( $qty > $available_qty ) {
+				$message = sprintf( __( 'You can only book up to %d rooms' ), $available_qty );
+				throw new Exception( $message );
+			}
+
 			$pageRedirect = WPHB_Settings::instance()->getPageRedirect();
 			if ( empty( $pageRedirect ) ) {
 				throw new Exception( __( 'Cart page is not set. Please configure Cart Page in Hotel Booking Settings.', 'wp-hotel-booking' ) );
 			}
 
-			$cart_item_id = WP_Hotel_Booking::instance()->cart->add_to_cart( $room_id, $params, $qty );
+			$cart_item_id = $cart->add_to_cart( $room_id, $params, $qty );
 			if ( ! is_wp_error( $cart_item_id ) ) {
 				$cart_item = WP_Hotel_Booking::instance()->cart->get_cart_item( $cart_item_id );
 				$room      = $cart_item->product_data;

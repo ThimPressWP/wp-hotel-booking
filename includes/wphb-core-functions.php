@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking core functions.
  *
- * @version       1.9.6
+ * @version       2.3.8
  * @author        ThimPress
  * @package       WP_Hotel_Booking/Functions
  * @category      Functions
@@ -333,5 +333,186 @@ if ( ! function_exists( 'hotel_booking_widget_init' ) ) {
 		register_widget( 'HB_Widget_Best_Reviews' );
 		register_widget( 'HB_Widget_Lastest_Reviews' );
 		register_widget( 'HB_Widget_Mini_Cart' );
+	}
+}
+
+if ( ! function_exists( 'hb_validate_room_guest_capacity' ) ) {
+	/**
+	 * Validate adult and child quantities against a room's configured capacity.
+	 *
+	 * @param int $room_id   Room post ID.
+	 * @param int $adult_qty Number of adults.
+	 * @param int $child_qty Number of children.
+	 *
+	 * @return true|WP_Error True if valid, WP_Error otherwise.
+	 */
+	function hb_validate_room_guest_capacity( $room_id, $adult_qty, $child_qty = 0 ) {
+		$room_id   = absint( $room_id );
+		$adult_qty = (int) $adult_qty;
+		$child_qty = (int) $child_qty;
+
+		if ( $adult_qty < 1 ) {
+			return new WP_Error( 'invalid_adult_qty', __( 'Adult quantity is required.', 'wp-hotel-booking' ) );
+		}
+
+		if ( $child_qty < 0 ) {
+			return new WP_Error( 'invalid_child_qty', __( 'Child quantity is invalid.', 'wp-hotel-booking' ) );
+		}
+
+		$room_max_adult = (int) get_post_meta( $room_id, '_hb_room_capacity_adult', true );
+		$room_max_adult = $room_max_adult > 0 ? $room_max_adult : 1;
+		$room_max_child = (int) get_post_meta( $room_id, '_hb_max_child_per_room', true );
+
+		if ( $adult_qty > $room_max_adult ) {
+			return new WP_Error(
+				'max_adult_exceeded',
+				sprintf( __( 'The maximum number of adults allowed per room is %s', 'wp-hotel-booking' ), $room_max_adult )
+			);
+		}
+
+		if ( $room_max_child >= 0 && $child_qty > $room_max_child ) {
+			return new WP_Error(
+				'max_child_exceeded',
+				sprintf( __( 'The maximum number of children allowed per room is %s', 'wp-hotel-booking' ), $room_max_child )
+			);
+		}
+
+		return true;
+	}
+}
+
+if ( ! function_exists( 'hb_get_cart_room_qty_by_night' ) ) {
+	/**
+	 * Sum room quantities currently held in the cart per night ('Y-m-d').
+	 *
+	 * Extra sub-items (items with parent_id) are ignored.
+	 *
+	 * @param int        $room_id              Room post ID.
+	 * @param array|null $cart_contents        Cart contents array (defaults to current session cart).
+	 * @param string     $exclude_cart_item_id Optional cart item ID to exclude (e.g. when overwriting the same line).
+	 *
+	 * @return array<string, int> Map of 'Y-m-d' => total room quantity in cart for that night.
+	 */
+	function hb_get_cart_room_qty_by_night( $room_id, $cart_contents = null, $exclude_cart_item_id = '' ) {
+		$room_id  = absint( apply_filters( 'hotel_booking_get_available_room', $room_id ) );
+		$occupied = array();
+
+		if ( ! $room_id ) {
+			return $occupied;
+		}
+
+		if ( null === $cart_contents ) {
+			$cart          = class_exists( 'WP_Hotel_Booking' ) ? WP_Hotel_Booking::instance()->cart : null;
+			$cart_contents = ( $cart && isset( $cart->cart_contents ) ) ? $cart->cart_contents : array();
+		}
+
+		if ( empty( $cart_contents ) || ! is_array( $cart_contents ) ) {
+			return $occupied;
+		}
+
+		foreach ( $cart_contents as $cart_item_id => $cart_item ) {
+			if ( '' !== (string) $exclude_cart_item_id && (string) $cart_item_id === (string) $exclude_cart_item_id ) {
+				continue;
+			}
+			if ( ! empty( $cart_item->parent_id ) ) {
+				continue;
+			}
+			$item_room_id = absint( apply_filters( 'hotel_booking_get_available_room', $cart_item->product_id ?? 0 ) );
+			if ( $item_room_id !== $room_id ) {
+				continue;
+			}
+
+			$item_qty = absint( $cart_item->quantity ?? 0 );
+			if ( $item_qty < 1 ) {
+				continue;
+			}
+
+			$item_in  = $cart_item->check_in_date ?? '';
+			$item_out = $cart_item->check_out_date ?? '';
+			if ( empty( $item_in ) || empty( $item_out ) ) {
+				continue;
+			}
+
+			$in_ts  = is_numeric( $item_in ) ? (int) $item_in : strtotime( $item_in );
+			$out_ts = is_numeric( $item_out ) ? (int) $item_out : strtotime( $item_out );
+			if ( ! $in_ts || ! $out_ts || $out_ts <= $in_ts ) {
+				continue;
+			}
+
+			$ts = $in_ts;
+			while ( $ts < $out_ts ) {
+				$night_key              = gmdate( 'Y-m-d', $ts );
+				$occupied[ $night_key ] = ( $occupied[ $night_key ] ?? 0 ) + $item_qty;
+				$ts                    += DAY_IN_SECONDS;
+			}
+		}
+
+		return $occupied;
+	}
+}
+
+if ( ! function_exists( 'hb_get_remaining_room_available' ) ) {
+	/**
+	 * Calculate remaining room availability for a date range after subtracting
+	 * overlapping quantities already held in the current cart.
+	 *
+	 * @param int        $room_id              Room post ID.
+	 * @param string|int $check_in_date        Check-in date or timestamp.
+	 * @param string|int $check_out_date       Check-out date or timestamp.
+	 * @param array      $args                 Optional args passed to hotel_booking_get_room_available().
+	 * @param array|null $cart_contents        Optional cart contents array.
+	 * @param string     $exclude_cart_item_id Optional cart item ID to exclude from cart occupation.
+	 *
+	 * @return int|WP_Error Remaining available rooms (>= 0) or WP_Error.
+	 */
+	function hb_get_remaining_room_available( $room_id, $check_in_date, $check_out_date, $args = array(), $cart_contents = null, $exclude_cart_item_id = '' ) {
+		$args['check_in_date']  = $check_in_date;
+		$args['check_out_date'] = $check_out_date;
+
+		$base_available = hotel_booking_get_room_available( $room_id, $args );
+		if ( is_wp_error( $base_available ) ) {
+			return $base_available;
+		}
+
+		$filtered_room_id = absint( apply_filters( 'hotel_booking_get_available_room', $room_id ) );
+		$cart_occupied    = hb_get_cart_room_qty_by_night( $filtered_room_id, $cart_contents, $exclude_cart_item_id );
+		if ( empty( $cart_occupied ) ) {
+			return (int) $base_available;
+		}
+
+		$in_ts  = is_numeric( $check_in_date ) ? (int) $check_in_date : strtotime( $check_in_date );
+		$out_ts = is_numeric( $check_out_date ) ? (int) $check_out_date : strtotime( $check_out_date );
+		if ( ! $in_ts || ! $out_ts || $out_ts <= $in_ts ) {
+			return (int) $base_available;
+		}
+
+		$room                = new WPHB_Room( $filtered_room_id );
+		$total_rooms         = (int) $room->get_num_of_rooms();
+		$room_available_date = $room->get_dates_available();
+
+		$available_by_key = array();
+		if ( is_array( $room_available_date ) ) {
+			foreach ( $room_available_date as $date_ts => $qty_avail ) {
+				$available_by_key[ gmdate( 'Y-m-d', (int) $date_ts ) ] = (int) $qty_avail;
+			}
+		}
+
+		$raw_min   = $total_rooms;
+		$remaining = $total_rooms;
+		$ts        = $in_ts;
+		while ( $ts < $out_ts ) {
+			$night_key   = gmdate( 'Y-m-d', $ts );
+			$night_avail = array_key_exists( $night_key, $available_by_key ) ? $available_by_key[ $night_key ] : $total_rooms;
+			$raw_min     = min( $raw_min, $night_avail );
+			$remaining   = min( $remaining, $night_avail - ( $cart_occupied[ $night_key ] ?? 0 ) );
+			$ts         += DAY_IN_SECONDS;
+		}
+
+		$remaining = max( 0, $remaining );
+		if ( (int) $base_available < $raw_min ) {
+			$remaining = min( $remaining, (int) $base_available );
+		}
+
+		return $remaining;
 	}
 }
