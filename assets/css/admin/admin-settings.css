@@ -534,9 +534,7 @@
 
 .wphb-settings-card__desc {
 	margin: 4px 0 0 !important;
-	font-size: 13px !important;
 	color: var(--wphb-text-muted) !important;
-	font-style: normal !important;
 }
 
 .wphb-gateway-badge {

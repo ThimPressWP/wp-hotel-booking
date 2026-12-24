@@ -94,19 +94,60 @@ if ( ! class_exists( 'WPHB_Admin_Setting_Emails' ) ) {
 					'id'   => 'wphb_email_live_preview_section',
 				),
 			);
+			if ( $section === 'pending-booking' ) {
+				$settings = array(
+					array(
+						'type'  => 'section_start',
+						'id'    => 'pending_booking',
+						'title' => __( 'Pending Booking', 'wp-hotel-booking' ),
+						'desc'  => __( 'Email notifications sent when a new booking is placed.', 'wp-hotel-booking' ),
+					),
+
+					array(
+						'type'    => 'checkbox',
+						'id'      => 'tp_hotel_booking_email_pending_booking_customer_enable',
+						'title'   => __( 'Enable Customer Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send pending booking email to the customer.', 'wp-hotel-booking' ),
+						'default' => 1,
+					),
+
+					array(
+						'type'    => 'checkbox',
+						'id'      => 'tp_hotel_booking_email_pending_booking_admin_enable',
+						'title'   => __( 'Enable Admin Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send new booking email to admin recipient(s).', 'wp-hotel-booking' ),
+						'default' => 1,
+					),
+
+					array(
+						'type' => 'section_end',
+						'id'   => 'pending_booking',
+					),
+				);
+			}
+
 			if ( $section === 'complete-booking' ) {
 				$settings = array(
 					array(
 						'type'  => 'section_start',
 						'id'    => 'complete_booking',
 						'title' => __( 'Complete Booking', 'wp-hotel-booking' ),
-						'desc'  => __( 'New booking emails are sent to chosen recipient(s) when a booking is completed.', 'wp-hotel-booking' ),
+						'desc'  => __( 'Email notifications sent when a booking is completed.', 'wp-hotel-booking' ),
+					),
+
+					array(
+						'type'    => 'checkbox',
+						'id'      => 'tp_hotel_booking_email_complete_booking_customer_enable',
+						'title'   => __( 'Enable Customer Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send confirmation email to the customer.', 'wp-hotel-booking' ),
+						'default' => 1,
 					),
 
 					array(
 						'type'    => 'checkbox',
 						'id'      => 'tp_hotel_booking_email_new_booking_enable',
-						'title'   => __( 'Enable', 'wp-hotel-booking' ),
+						'title'   => __( 'Enable Admin Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send notification email to admin recipient(s) below.', 'wp-hotel-booking' ),
 						'default' => 1,
 					),
 
@@ -169,14 +210,14 @@ if ( ! class_exists( 'WPHB_Admin_Setting_Emails' ) ) {
 						'type'  => 'section_start',
 						'id'    => 'processing_booking',
 						'title' => __( 'Processing Booking', 'wp-hotel-booking' ),
-						'desc'  => __( 'Confirmation email sent to the customer when a booking changes to Processing (e.g. a deposit/advance payment was paid online). Disabled by default.', 'wp-hotel-booking' ),
+						'desc'  => __( 'Confirmation email sent to the customer when a booking changes to Processing.', 'wp-hotel-booking' ),
 					),
 
 					array(
 						'type'    => 'checkbox',
 						'id'      => 'tp_hotel_booking_email_processing_booking_enable',
-						'title'   => __( 'Enable', 'wp-hotel-booking' ),
-						'desc'    => __( 'Send the booking confirmation email to the customer when the booking status becomes Processing. The email is sent only once per booking.', 'wp-hotel-booking' ),
+						'title'   => __( 'Enable Customer Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send confirmation email to the customer once when status becomes Processing.', 'wp-hotel-booking' ),
 						'default' => 0,
 					),
 
@@ -219,13 +260,22 @@ if ( ! class_exists( 'WPHB_Admin_Setting_Emails' ) ) {
 						'type'  => 'section_start',
 						'id'    => 'cancel_booking',
 						'title' => __( 'Cancel Booking', 'wp-hotel-booking' ),
-						'desc'  => __( 'Cancel booking emails are sent to chosen recipient(s) when booking has been marked cancelled.', 'wp-hotel-booking' ),
+						'desc'  => __( 'Email notifications sent when a booking is marked cancelled.', 'wp-hotel-booking' ),
+					),
+
+					array(
+						'type'    => 'checkbox',
+						'id'      => 'tp_hotel_booking_email_cancel_booking_customer_enable',
+						'title'   => __( 'Enable Customer Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send cancellation email to the customer.', 'wp-hotel-booking' ),
+						'default' => 1,
 					),
 
 					array(
 						'type'    => 'checkbox',
 						'id'      => 'tp_hotel_booking_email_cancel_booking_enable',
-						'title'   => __( 'Enable', 'wp-hotel-booking' ),
+						'title'   => __( 'Enable Admin Email', 'wp-hotel-booking' ),
+						'desc'    => __( 'Send cancellation email to admin recipient(s) below.', 'wp-hotel-booking' ),
 						'default' => 1,
 					),
 
@@ -288,8 +338,9 @@ if ( ! class_exists( 'WPHB_Admin_Setting_Emails' ) ) {
 		public function get_sections() {
 			$sections = array(
 				'email-options'      => __( 'Email Options', 'wp-hotel-booking' ),
-				'complete-booking'   => __( 'Complete Booking', 'wp-hotel-booking' ),
+				'pending-booking'    => __( 'Pending Booking', 'wp-hotel-booking' ),
 				'processing-booking' => __( 'Processing Booking', 'wp-hotel-booking' ),
+				'complete-booking'   => __( 'Complete Booking', 'wp-hotel-booking' ),
 				'cancel-booking'     => __( 'Cancel Booking', 'wp-hotel-booking' ),
 			);
 
