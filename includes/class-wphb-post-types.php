@@ -2,7 +2,7 @@
 /**
  * WP Hotel Booking post types.
  *
- * @version       1.9.7.4
+ * @version       2.3.8
  * @author        ThimPress
  * @package       WP_Hotel_Booking/Classes
  * @category      Classes
@@ -376,9 +376,9 @@ if ( ! class_exists( 'WPHB_Post_Types' ) ) {
 		public function posts_orderby( $orderby ) {
 			if ( is_admin() && hb_get_request( 'post_type' ) == 'hb_booking' ) {
 				$order_by = hb_get_request( 'orderby' );
-				$order    = hb_get_request( 'order' );
+				$order    = hb_get_request( 'order', '' );
 				// Whitelist sort direction to prevent SQL injection in ORDER BY.
-				$order = strtoupper( $order ) === 'DESC' ? 'DESC' : 'ASC';
+				$order = is_string( $order ) && strtoupper( $order ) === 'DESC' ? 'DESC' : 'ASC';
 
 				if ( in_array( $order_by, array( 'check_in_date', 'check_out_date' ) ) && $order ) {
 					switch ( $order_by ) {

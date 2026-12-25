@@ -342,9 +342,10 @@ if ( ! function_exists( 'hb_maybe_send_customer_processing_booking_email' ) ) {
 			return false;
 		}
 
-		// "Pay on arrival" also sets Processing but nothing has been paid yet.
+		// "Pay on arrival" also sets Processing but nothing has been paid yet;
+		// WooCommerce bookings already send WooCommerce's own processing email.
 		$method           = get_post_meta( $booking_id, '_hb_method', true );
-		$excluded_methods = apply_filters( 'hb_processing_email_excluded_methods', array( 'offline-payment' ), $booking_id );
+		$excluded_methods = apply_filters( 'hb_processing_email_excluded_methods', array( 'offline-payment', 'woo-payment' ), $booking_id );
 		if ( $method && in_array( $method, (array) $excluded_methods, true ) ) {
 			return false;
 		}

@@ -366,7 +366,7 @@
                 var _self = $(this),
                     name = _self.attr('name'),
                     date = jQuery(this).datepicker('getDate'),
-                    timestamp = new Date(date).getTime() / 1000 - (new Date().getTimezoneOffset() * 60);
+                    timestamp = date ? Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 1000 : '';
                 if (date) {
                     date.setDate(date.getDate() + 1);
                 }
@@ -388,7 +388,7 @@
             onSelect: function () {
                 var _self = $(this),
                     date = _self.datepicker('getDate'),
-                    timestamp = new Date(date).getTime() / 1000 - (new Date().getTimezoneOffset() * 60);
+                    timestamp = date ? Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 1000 : '';
                 _self.parent().find('input[name="date-from-timestamp"]').val(timestamp);
                 $('#hb-booking-date-to').datepicker('option', 'minDate', date)
             }
@@ -403,7 +403,7 @@
             onSelect: function () {
                 var _self = $(this),
                     date = _self.datepicker('getDate'),
-                    timestamp = new Date(date).getTime() / 1000 - (new Date().getTimezoneOffset() * 60);
+                    timestamp = date ? Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 1000 : '';
                 _self.parent().find('input[name="date-to-timestamp"]').val(timestamp);
                 $('#hb-booking-date-from').datepicker('option', 'maxDate', date)
             }
@@ -856,7 +856,7 @@
                     onSelect: function () {
                         var _self = $(this),
                             date = _self.datepicker('getDate'),
-                            timestamp = new Date(date).getTime() / 1000 - (new Date().getTimezoneOffset() * 60);
+                            timestamp = date ? Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 1000 : '';
                         _self.parent().find('input[name="check_in_date_timestamp"]').val(timestamp);
 
                         _check_out.datepicker('option', 'minDate', date);
@@ -872,7 +872,7 @@
                     onSelect: function () {
                         var _self = $(this),
                             date = _self.datepicker('getDate'),
-                            timestamp = new Date(date).getTime() / 1000 - (new Date().getTimezoneOffset() * 60);
+                            timestamp = date ? Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 1000 : '';
                         _self.parent().find('input[name="check_out_date_timestamp"]').val(timestamp);
 
                         _check_in.datepicker('option', 'maxDate', date);
